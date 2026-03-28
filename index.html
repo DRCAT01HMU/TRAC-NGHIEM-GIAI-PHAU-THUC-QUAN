@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRẮC NGHIỆM GIẢI PHẪU THỰC QUẢN</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #fdba74; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #ea580c; }
+        .option-transition { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const rawQuizData = `
+CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU THỰC QUẢN
+TEAMDRCAT
+Tài liệu được biên soạn dựa trên kiến thức chuẩn Y HÀ NỘI
+Phần I: Giải phẫu Đại cương, Phân đoạn và Liên quan
+1.1. Tổng quan và Đường đi
+Câu 1. Thực quản bắt đầu ở ngang mức bờ dưới của sụn nhẫn, tương ứng với đốt sống nào?
+A. Đốt sống cổ IV (C4)
+B. Đốt sống cổ V (C5)
+C. Đốt sống cổ VI (C6)
+D. Đốt sống ngực I (T1)
+Đáp án: C
+Giải thích: Thực quản là một ống cơ dài khoảng 25 cm, nối hầu với dạ dày. Nó bắt đầu ở vùng cổ, ngay tại vị trí ngang với bờ dưới của sụn nhẫn, một mốc giải phẫu quan trọng tương ứng với thân đốt sống cổ VI (C6). Các lựa chọn khác đều sai về mốc đốt sống khởi đầu của thực quản.
+Câu 2. Thực quản kết thúc tại lỗ tâm vị của dạ dày, ngang mức với đốt sống nào?
+A. Đốt sống ngực IX (T9)
+B. Đốt sống ngực X (T10)
+C. Đốt sống ngực XI (T11)
+D. Đốt sống ngực XII (T12)
+Đáp án: C
+Giải thích: Sau khi đi qua trung thất và xuyên qua cơ hoành ở ngang mức đốt sống ngực X, thực quản đi vào ổ bụng và kết thúc tại lỗ tâm vị, tương ứng với mức đốt sống ngực XI (T11). Đốt sống ngực X là mốc thực quản chui qua cơ hoành, không phải mốc kết thúc.
+Câu 3. Về đường đi tổng thể, thực quản có đặc điểm nào sau đây?
+A. Chạy hoàn toàn thẳng đứng trong mặt phẳng giữa.
+B. Lệch sang phải ở đoạn cổ và lệch sang trái ở đoạn ngực dưới.
+C. Lệch sang trái ở đoạn cổ, quay về giữa ở ngực trên, và lại lệch sang trái ở ngực dưới.
+D. Lệch sang phải ở toàn bộ đoạn ngực để tránh tim.
+Đáp án: C
+Giải thích: Đường đi của thực quản không hoàn toàn thẳng. Nó có hai đoạn uốn cong sang bên. Bắt đầu từ cổ, nó hơi lệch sang trái. Sau đó, nó dần quay trở lại mặt phẳng giữa ở gần đốt sống ngực V (nơi bị cung động mạch chủ bắt chéo). Từ đốt sống ngực VII trở xuống, nó lại lệch sang trái trước khi đi qua cơ hoành. Đặc điểm này phản ánh sự sắp xếp của các cơ quan lớn trong trung thất.
+Câu 4. Chiều dài trung bình của thực quản ở người trưởng thành là bao nhiêu?
+A. 15 cm
+B. 20 cm
+C. 25 cm
+D. 30 cm
+Đáp án: C
+Giải thích: Thực quản là một ống cơ nối hầu với dạ dày, có chiều dài trung bình khoảng 25 cm ở người trưởng thành. Kích thước này quan trọng trong việc định vị tổn thương khi nội soi, với các mốc được tính từ cung răng cửa.
+Câu 5. Trong mặt phẳng trước sau, thực quản uốn cong theo cấu trúc nào?
+A. Khí quản
+B. Cung động mạch chủ
+C. Cột sống
+D. Tim
+Đáp án: C
+Giải thích: Ngoài các đoạn uốn cong sang bên, thực quản còn uốn cong theo mặt phẳng trước sau, song song với các chiều cong sinh lý của đoạn cột sống cổ và ngực. Điều này giúp nó nằm gọn trong trung thất sau, nép vào phía trước cột sống.
+1.2. Các chỗ hẹp sinh lý
+Câu 6. Vị trí nào sau đây KHÔNG phải là một trong bốn chỗ hẹp sinh lý của thực quản?
+A. Nơi bắt đầu, ngang sụn nhẫn.
+B. Nơi bị phế quản chính phải bắt chéo.
+C. Nơi bị cung động mạch chủ bắt chéo.
+D. Nơi chui qua cơ hoành.
+Đáp án: B
+Giải thích: Thực quản có bốn chỗ hẹp sinh lý quan trọng: 1) Chỗ hẹp hầu - thực quản (đầu trên, cách răng cửa 15 cm); 2) Chỗ hẹp do cung động mạch chủ bắt chéo (cách răng cửa 22,5 cm); 3) Chỗ hẹp do phế quản chính TRÁI bắt chéo (cách răng cửa 27,5 cm); và 4) Chỗ hẹp cơ hoành (cách răng cửa 40 cm). Phế quản chính phải không bắt chéo trực tiếp phía trước thực quản.
+Câu 7. Một bệnh nhi 3 tuổi nuốt phải một đồng xu. Phim X-quang cho thấy dị vật bị kẹt lại ở ngang mức đốt sống ngực IV-V. Cấu trúc giải phẫu nào có khả năng nhất gây ra sự tắc nghẽn này?
+A. Cơ thắt thực quản trên.
+B. Cung động mạch chủ.
+C. Cơ thắt thực quản dưới.
+D. Lỗ tâm vị.
+Đáp án: B
+Giải thích: Các chỗ hẹp sinh lý là vị trí dị vật dễ bị kẹt lại nhất. Mức đốt sống ngực IV-V tương ứng với vị trí cung động mạch chủ và phế quản chính trái bắt chéo phía trước thực quản, tạo ra chỗ hẹp thứ hai và thứ ba. Cơ thắt thực quản trên ở cao hơn (ngang C6), còn cơ thắt thực quản dưới ở thấp hơn (ngang T10-T11). Do đó, cung động mạch chủ là cấu trúc có khả năng nhất gây ra sự tắc nghẽn ở vị trí này.
+Câu 8. Khi tiến hành nội soi thực quản, mốc 27,5 cm tính từ cung răng cửa tương ứng với chỗ hẹp nào?
+A. Chỗ hẹp hầu - thực quản.
+B. Chỗ hẹp do cung động mạch chủ.
+C. Chỗ hẹp do phế quản chính trái.
+D. Chỗ hẹp cơ hoành.
+Đáp án: C
+Giải thích: Khoảng cách chuẩn từ cung răng cửa đến các chỗ hẹp: 15 cm (hầu - thực quản), 22,5 cm (cung động mạch chủ), 27,5 cm (phế quản chính trái), và 40 cm (cơ hoành). Các mốc này là chỉ dẫn quan trọng cho bác sĩ nội soi để định vị trong lòng thực quản.
+Câu 9. Ý nghĩa lâm sàng chính của các chỗ hẹp sinh lý thực quản là gì?
+A. Là nơi thường xảy ra co thắt trong bệnh trào ngược.
+B. Là vị trí dễ bị tổn thương nhất khi có chấn thương ngực.
+C. Là nơi dị vật dễ bị mắc kẹt và hóa chất ăn mòn gây tổn thương nặng nhất.
+D. Là nơi duy nhất có các tuyến tiết nhầy.
+Đáp án: C
+Giải thích: Các chỗ hẹp sinh lý là những điểm hẹp nhất của lòng thực quản. Do đó, dị vật đường ăn uống thường bị kẹt lại tại đây. Tương tự, khi nuốt phải hóa chất ăn mòn, dung dịch sẽ bị đọng lại lâu hơn ở các vị trí này, làm tăng thời gian tiếp xúc và gây tổn thương sâu, nặng nề hơn, có nguy cơ thủng cao hơn.
+Câu 10. Chỗ hẹp nào của thực quản nằm ở vị trí xa nhất so với cung răng cửa?
+A. Chỗ hẹp do cung động mạch chủ.
+B. Chỗ hẹp do phế quản chính trái.
+C. Chỗ hẹp cơ hoành.
+D. Chỗ hẹp tâm vị.
+Đáp án: C
+Giải thích: Theo các mốc đo lường trong nội soi, khoảng cách từ cung răng cửa đến các chỗ hẹp tăng dần từ trên xuống dưới. Chỗ hẹp cơ hoành, tại lỗ thực quản của cơ hoành, nằm ở khoảng 40 cm tính từ cung răng cửa, là vị trí xa nhất trong bốn chỗ hẹp được mô tả.
+Câu 11. Thực quản được xem là phần hẹp nhất của ống tiêu hóa, ngoại trừ cấu trúc nào?
+A. Tá tràng.
+B. Hồi tràng.
+C. Ruột thừa.
+D. Trực tràng.
+Đáp án: C
+Giải thích: "Thực quản là phần hẹp nhất của đường tiêu hóa (không kể ruột thừa)". Điều này nhấn mạnh tầm quan trọng của các chỗ hẹp sinh lý và nguy cơ tắc nghẽn tại đây.
+Câu 12. Phân đoạn nào của thực quản KHÔNG được mô tả?
+A. Đoạn cổ.
+B. Đoạn ngực.
+C. Đoạn hoành.
+D. Đoạn bụng.
+Đáp án: C
+Giải thích: Thực quản được chia thành ba phần chính dựa trên vị trí giải phẫu của nó: đoạn cổ (trong vùng cổ), đoạn ngực (trong trung thất), và đoạn bụng (sau khi đi qua cơ hoành vào ổ bụng). "Đoạn hoành" không phải là một phân đoạn chính thức, mà là vị trí thực quản đi qua cơ hoành (lỗ thực quản).
+1.3. Liên quan tại Đoạn Cổ
+Câu 13. Ở đoạn cổ, cấu trúc nào nằm ngay phía trước thực quản và được gắn với nó bởi mô liên kết?
+A. Tuyến giáp.
+B. Khí quản.
+C. Động mạch cảnh chung.
+D. Cột sống cổ.
+Đáp án: B
+Giải thích: Tại vùng cổ, mối liên quan mật thiết nhất ở phía trước của thực quản là khí quản. Hai cấu trúc này dính vào nhau bởi mô liên kết lỏng lẻo, cho phép sự trượt tương đối trong quá trình nuốt.
+Câu 14. Một bệnh nhân bị khàn tiếng sau phẫu thuật cắt thùy trái tuyến giáp. Tổn thương cấu trúc thần kinh nào có khả năng nhất đã xảy ra?
+A. Thần kinh X phải.
+B. Thần kinh hoành trái.
+C. Thần kinh thanh quản quặt ngược trái.
+D. Thân giao cảm cổ.
+Đáp án: C
+Giải thích: Thần kinh thanh quản quặt ngược (trái và phải) chạy lên trong rãnh khí quản - thực quản ở mỗi bên. Chúng nằm rất gần với mặt sau của các thùy tuyến giáp. Do thực quản đoạn cổ hơi lệch sang trái, thần kinh thanh quản quặt ngược trái có liên quan gần hơn với thùy trái tuyến giáp và dễ bị tổn thương trong phẫu thuật tại vùng này, dẫn đến liệt dây thanh âm và gây khàn tiếng.
+Câu 15. Cấu trúc nào sau đây KHÔNG phải là liên quan bên của thực quản đoạn cổ?
+A. Động mạch cảnh chung.
+B. Phần sau của tuyến giáp.
+C. Ống ngực.
+D. Cơ dài cổ.
+Đáp án: D
+Giải thích: Ở mỗi bên, thực quản cổ liên quan với bao cảnh (chứa động mạch cảnh chung) và phần sau của các thùy tuyến giáp. Ở bên trái, ống ngực cũng đi lên một đoạn ngắn dọc theo bờ trái của thực quản. Cơ dài cổ là liên quan ở phía SAU của thực quản, nằm giữa thực quản và cột sống.
+Câu 16. Ở phần dưới của cổ, do thực quản có xu hướng lệch sang trái, nó sẽ liên quan gần hơn với cấu trúc nào?
+A. Bao cảnh và tuyến giáp phải.
+B. Bao cảnh và tuyến giáp trái.
+C. Tĩnh mạch cảnh trong phải.
+D. Khí quản.
+Đáp án: B
+Giải thích: Sự lệch trái của thực quản ở phần dưới cổ làm cho nó tiếp xúc gần hơn với các cấu trúc bên trái, bao gồm bao cảnh trái và thùy trái của tuyến giáp. Đây là một chi tiết giải phẫu quan trọng cần lưu ý trong phẫu thuật vùng cổ.
+Câu 17. Phía sau thực quản đoạn cổ là lá mạc nào của cổ?
+A. Lá nông.
+B. Lá trước khí quản.
+C. Lá trước sống.
+D. Bao cảnh.
+Đáp án: C
+Giải thích: Phía sau thực quản cổ là các cấu trúc nằm trước cột sống, bao gồm cột sống, cơ dài cổ và lá trước sống của mạc cổ, tạo thành một vách ngăn vững chắc.
+Câu 18. Ống ngực có liên quan như thế nào với thực quản đoạn cổ?
+A. Đi ở phía trước thực quản.
+B. Đi ở phía sau thực quản.
+C. Đi lên một đoạn ngắn dọc bờ phải của thực quản.
+D. Đi lên một đoạn ngắn dọc bờ trái của thực quản.
+Đáp án: D
+Giải thích: Ở phần dưới cổ, trước khi đổ vào hội lưu tĩnh mạch cảnh-dưới đòn trái, ống ngực đi lên một đoạn ngắn dọc theo bờ trái của thực quản.
+Câu 19. Rãnh khí quản-thực quản là một mốc giải phẫu quan trọng vì nó chứa:
+A. Động mạch giáp dưới.
+B. Thần kinh thanh quản quặt ngược.
+C. Tĩnh mạch giáp dưới.
+D. Chuỗi hạch giao cảm cổ.
+Đáp án: B
+Giải thích: Rãnh được tạo bởi khí quản ở phía trước và thực quản ở phía sau là đường đi của thần kinh thanh quản quặt ngược ở mỗi bên. Vị trí này làm cho thần kinh rất dễ bị tổn thương trong các can thiệp phẫu thuật ở cổ, đặc biệt là phẫu thuật tuyến giáp và thực quản.
+Câu 20. Tất cả các cấu trúc sau đều là liên quan của thực quản đoạn cổ, NGOẠI TRỪ:
+A. Khí quản.
+B. Thần kinh thanh quản quặt ngược.
+C. Cung động mạch chủ.
+D. Động mạch cảnh chung.
+Đáp án: C
+Giải thích: Cung động mạch chủ là một liên quan quan trọng của thực quản đoạn NGỰC, không phải đoạn cổ. Nó bắt chéo phía trước thực quản trong trung thất trên. Các cấu trúc còn lại đều có liên quan mật thiết với thực quản đoạn cổ.
+1.4. Liên quan tại Đoạn Ngực
+Câu 21. Trong trung thất sau, cấu trúc nào nằm ngay trước thực quản, ngăn cách nó với tâm nhĩ trái của tim?
+A. Màng phổi.
+B. Ngoại tâm mạc.
+C. Phế quản chính trái.
+D. Động mạch chủ ngực.
+Đáp án: B
+Giải thích: Ở trung thất sau, thực quản chạy ngay sau tim. Cụ thể, nó liên quan với mặt sau của ngoại tâm mạc (màng ngoài tim), và lớp màng này ngăn cách nó với tâm nhĩ trái. Mối liên quan mật thiết này là cơ sở của kỹ thuật siêu âm tim qua thực quản (TEE), cho phép quan sát rất rõ các cấu trúc tim, đặc biệt là tâm nhĩ trái.
+Câu 22. Một bệnh nhân bị hẹp van hai lá nặng dẫn đến giãn lớn tâm nhĩ trái. Triệu chứng nào sau đây có thể xuất hiện do chèn ép từ tim?
+A. Khó thở.
+B. Ho khan.
+C. Khó nuốt.
+D. Đau ngực.
+Đáp án: C
+Giải thích: Tâm nhĩ trái nằm ngay trước thực quản. Khi tâm nhĩ trái giãn rất lớn (ví dụ trong bệnh hẹp van hai lá lâu ngày), nó có thể đè ép vào thực quản từ phía trước, gây ra triệu chứng khó nuốt. Tình trạng này được gọi là "chứng khó nuốt do tim to. Đây là một ví dụ điển hình về việc bệnh lý của một cơ quan ảnh hưởng đến chức năng của cơ quan lân cận do mối liên quan giải phẫu chặt chẽ.
+Câu 23. Cấu trúc nào sau đây bắt chéo phía trước thực quản ở trung thất trên?
+A. Tĩnh mạch chủ trên.
+B. Cung tĩnh mạch đơn.
+C. Cung động mạch chủ.
+D. Thân động mạch phổi.
+Đáp án: C
+Giải thích: Trong trung thất trên, thực quản đi xuống ở phía sau khí quản. Cung động mạch chủ vòng từ trước ra sau, bắt chéo qua mặt trái và hơi ra trước của khí quản và thực quản để trở thành động mạch chủ ngực. Đây là một trong những liên quan quan trọng nhất, tạo ra chỗ hẹp thứ hai của thực quản.
+Câu 24. Ở trung thất sau, các cấu trúc nào ngăn cách thực quản với cột sống?
+A. Động mạch chủ ngực và ống ngực.
+B. Các động mạch gian sườn sau phải, tĩnh mạch đơn, ống ngực và động mạch chủ.
+C. Chỉ có động mạch chủ ngực.
+D. Màng phổi phải và màng phổi trái.
+Đáp án: B
+Giải thích: Phía sau thực quản ở trung thất sau là một loạt các cấu trúc quan trọng nằm trước cột sống. Các cấu trúc này bao gồm các động mạch gian sườn sau phải (khi chúng đi từ động mạch chủ sang phải), tĩnh mạch đơn, các tĩnh mạch bán đơn, ống ngực, và ở phần thấp là động mạch chủ ngực.
+Câu 25. Đường đi của hai thần kinh X (phế vị) so với thực quản ở đoạn ngực dưới là:
+A. Thần kinh X phải ở phía trước, thần kinh X trái ở phía sau.
+B. Thần kinh X trái ở phía trước, thần kinh X phải ở phía sau.
+C. Cả hai đều đi ở bên phải thực quản.
+D. Cả hai đều đi ở bên trái thực quản.
+Đáp án: B
+Giải thích: Bên dưới cuống phổi, hai thần kinh X bắt đầu thay đổi vị trí so với thực quản. Do sự quay của ruột trước trong thời kỳ phôi thai, thần kinh X trái có xu hướng di chuyển ra phía trước thực quản, trong khi thần kinh X phải di chuyển ra phía sau. Chúng tỏa ra tạo thành đám rối thực quản, rồi tập trung lại thành thân X trước (chủ yếu từ TK X trái) và thân X sau (chủ yếu từ TK X phải) ở gần cơ hoành.
+Câu 26. Cung tĩnh mạch đơn liên quan với thực quản như thế nào?
+A. Bắt chéo phía trước thực quản.
+B. Nằm ở bên trái thực quản.
+C. Vòng lên trên phế quản chính phải để đổ vào tĩnh mạch chủ trên, liên quan với mặt phải của thực quản.
+D. Chạy song song phía sau thực quản trong toàn bộ chiều dài.
+Đáp án: C
+Giải thích: Tĩnh mạch đơn chạy lên ở bên phải cột sống, phía sau và bên phải thực quản. Ở ngang mức T4, nó tạo một cung vòng qua phía trên cuống phổi phải (chứa phế quản chính phải) để đổ vào mặt sau của tĩnh mạch chủ trên. Tại vị trí này, cung tĩnh mạch đơn liên quan với mặt phải của thực quản.
+Câu 27. Ở trung thất trên, bên trái thực quản KHÔNG liên quan với cấu trúc nào sau đây?
+A. Động mạch dưới đòn trái.
+B. Ống ngực.
+C. Tĩnh mạch đơn.
+D. Thần kinh thanh quản quặt ngược trái.
+Đáp án: C
+Giải thích: Ở trung thất trên, các liên quan bên trái của thực quản bao gồm phần cuối cung động mạch chủ, động mạch dưới đòn trái, ống ngực, và thần kinh thanh quản quặt ngược trái. Tĩnh mạch đơn là một liên quan ở bên PHẢI của thực quản.
+Câu 28. Cấu trúc nào sau đây KHÔNG phải là liên quan trước của thực quản đoạn ngực?
+A. Khí quản.
+B. Phế quản chính trái.
+C. Tâm nhĩ trái (qua ngoại tâm mạc).
+D. Động mạch chủ ngực.
+Đáp án: D
+Giải thích: Từ trên xuống, thực quản ngực liên quan phía trước lần lượt với khí quản, phế quản chính trái, và ngoại tâm mạc (ngăn cách với tâm nhĩ trái). Động mạch chủ ngực chạy dọc bên trái và sau đó là phía sau thực quản ở đoạn ngực dưới, không phải là liên quan trước.
+Câu 29. Một khối u ở 1/3 giữa thực quản xâm lấn ra sau có thể chèn ép vào cấu trúc nào đầu tiên?
+A. Khí quản.
+B. Tâm nhĩ trái.
+C. Ống ngực.
+D. Cơ hoành.
+Đáp án: C
+Giải thích: Ở trung thất sau, ống ngực chạy ngay phía sau thực quản, nằm giữa thực quản và cột sống (hơi lệch trái). Do đó, một khối u phát triển từ thành sau thực quản có khả năng xâm lấn vào ống ngực từ rất sớm. Khí quản và tâm nhĩ trái là liên quan trước, cơ hoành là liên quan dưới.
+Câu 30. Ngách màng phổi phải nằm ở đâu so với thực quản?
+A. Phía trước thực quản.
+B. Bên trái thực quản.
+C. Nằm giữa thực quản (phía trước) và tĩnh mạch đơn cùng cột sống (phía sau).
+D. Hoàn toàn không liên quan đến thực quản.
+Đáp án: C
+Giải thích: Ở trung thất sau, có một ngách dài của ổ màng phổi phải len vào giữa thực quản ở phía trước và các cấu trúc cạnh sống (tĩnh mạch đơn, cột sống) ở phía sau. Điều này giải thích tại sao phẫu thuật thực quản ngực thường được tiếp cận từ bên phải và có nguy cơ làm rách màng phổi phải.
+1.5. Liên quan tại Đoạn Bụng
+Câu 31. Thực quản đoạn bụng có chiều dài trung bình là bao nhiêu?
+A. 0.5−1 cm
+B. 1−2.5 cm
+C. 3−4 cm
+D. 5 cm
+Đáp án: B
+Giải thích: Sau khi chui qua cơ hoành, thực quản có một đoạn rất ngắn trong ổ bụng trước khi nối với dạ dày. Đoạn này được gọi là thực quản bụng, có chiều dài thay đổi từ 1 đến 2.5 cm.
+Câu 32. Phía trước, thực quản bụng được che phủ bởi phúc mạc và ấn vào mặt sau của cấu trúc nào?
+A. Thùy phải của gan.
+B. Thùy trái của gan.
+C. Thân tụy.
+D. Lách.
+Đáp án: B
+Giải thích: Thực quản bụng nằm ngay sau thùy trái của gan. Nó tạo thành một rãnh hoặc ấn lõm trên mặt sau (mặt tạng) của thùy trái gan, gọi là ấn thực quản.
+Câu 33. Cấu trúc nào có vai trò cố định thực quản bụng vào cơ hoành, có ý nghĩa quan trọng trong việc ngăn ngừa thoát vị hoành?
+A. Dây chằng vị - hoành.
+B. Dây chằng gan - vị.
+C. Dây chằng hoành - thực quản.
+D. Trụ phải cơ hoành.
+Đáp án: C
+Giải thích: Thực quản bụng được neo vào bờ của lỗ thực quản trên cơ hoành bởi một cấu trúc mô liên kết gọi là dây chằng hoành - thực quản. Dây chằng này gồm hai lá (trên và dưới) giúp duy trì vị trí của chỗ nối dạ dày-thực quản. Sự lỏng lẻo của dây chằng này là một yếu tố góp phần gây ra thoát vị hoành trượt.
+Câu 34. Thân thần kinh X sau (chủ yếu từ TK X phải) thường được tìm thấy ở đâu so với thực quản bụng?
+A. Nằm sát vào lớp cơ dọc ở mặt trước.
+B. Nằm cách thực quản một chút ở phía sau.
+C. Nằm ở bờ phải của thực quản.
+D. Nằm trong dây chằng hoành - thực quản.
+Đáp án: B
+Giải thích: Thân X sau thường là một thân đơn và nằm ở phía sau thực quản bụng, nhưng có một khoảng cách nhỏ so với thành thực quản. Đặc điểm này giúp phẫu thuật viên dễ dàng tìm và bảo tồn nó hơn so với thân X trước, vốn thường gồm nhiều nhánh và đi sát vào lớp cơ dọc ở mặt trước thực quản.
+Câu 35. Trong phẫu thuật, lớp mô mỡ nằm dưới phúc mạc ở mặt trước phần dưới thực quản bụng là một mốc quan trọng để xác định cấu trúc nào?
+A. Lỗ thực quản của cơ hoành.
+B. Chỗ nối dạ dày - thực quản.
+C. Động mạch vị trái.
+D. Thần kinh tạng lớn trái.
+Đáp án: B
+Giải thích: Một lớp mô mỡ thường được thấy bên dưới phúc mạc, bao phủ mặt trước của phần dưới thực quản bụng và thành dạ dày lân cận. Lớp mỡ này là một "mốc hữu ích trong phẫu thuật để xác định vị trí của chỗ nối dạ dày - thực quản từ phía ngoài".
+Phần II: Cấu tạo Vi thể và Hình thể trong
+2.. Các lớp của thành thực quản
+Câu 36. Từ trong ra ngoài, thành thực quản đoạn ngực có 4 lớp theo thứ tự nào?
+A. Niêm mạc, Lớp cơ, Lớp dưới niêm mạc, Áo ngoài.
+B. Niêm mạc, Lớp dưới niêm mạc, Lớp cơ, Áo ngoài.
+C. Lớp dưới niêm mạc, Niêm mạc, Lớp cơ, Áo ngoài.
+D. Niêm mạc, Lớp dưới niêm mạc, Lớp cơ, Thanh mạc.
+Đáp án: B
+Giải thích: Cấu trúc thành của ống tiêu hóa nói chung và thực quản nói riêng có 4 lớp điển hình, xếp từ lòng ống ra ngoài bao gồm: lớp niêm mạc, lớp dưới niêm mạc, lớp cơ và lớp áo ngoài.
+Câu 37. Đặc điểm nào về lớp áo ngoài của thực quản đoạn ngực có ý nghĩa quan trọng trong tiên lượng ung thư thực quản?
+A. Nó rất dày và chắc, ngăn chặn tốt sự xâm lấn.
+B. Nó là một lớp áo ngoài thay vì thanh mạc, tạo điều kiện cho u xâm lấn sớm.
+C. Nó chứa nhiều mạch máu, làm u dễ di căn theo đường máu.
+D. Nó dính chặt vào cột sống, làm u khó di căn ra sau.
+Đáp án: B
+Giải thích: Hầu hết chiều dài của thực quản (đoạn cổ và ngực) được bao bọc bởi lớp áo ngoài, là mô liên kết lỏng lẻo hòa lẫn với các cấu trúc xung quanh. Nó không có lớp biểu mô phủ ngoài như thanh mạc của các tạng trong ổ bụng. Sự thiếu vắng một hàng rào thanh mạc vững chắc này là một yếu tố tiên lượng xấu trong ung thư thực quản, vì các tế bào ung thư có thể dễ dàng xâm lấn trực tiếp vào các cấu trúc quan trọng trong trung thất (khí quản, phế quản, động mạch chủ) ngay khi khối u xuyên qua hết lớp cơ. Chỉ có đoạn thực quản bụng rất ngắn mới được phúc mạc bao bọc, có chức năng như một lớp thanh mạc.
+Câu 38. Lớp nào của thành thực quản chứa các tuyến nhầy chính (tuyến thực quản chính danh)?
+A. Lớp niêm mạc.
+B. Lớp cơ niêm.
+C. Lớp dưới niêm mạc.
+D. Lớp cơ vòng.
+Đáp án: C
+Giải thích: Lớp dưới niêm mạc là một lớp mô liên kết chứa các mạch máu, thần kinh và các tuyến nhầy (thuộc loại tuyến ống nang). Các tuyến này tiết ra chất nhầy đổ vào lòng thực quản, có vai trò bôi trơn và bảo vệ niêm mạc.
+Câu 39. Nội soi siêu âm (EUS) là một công cụ chẩn đoán giá trị cho ung thư thực quản vì nó cho phép đánh giá:
+A. Màu sắc của niêm mạc.
+B. Mức độ co bóp của thực quản.
+C. Độ sâu của khối u xâm lấn qua các lớp thành thực quản và tình trạng các hạch lân cận.
+D. Sự hiện diện của trào ngược dạ dày.
+Đáp án: C
+Giải thích: Nội soi thông thường chỉ quan sát được bề mặt niêm mạc. Nội soi siêu âm kết hợp đầu dò siêu âm trên ống nội soi, cho phép tạo ra hình ảnh chi tiết về các lớp của thành thực quản. Nhờ đó, bác sĩ có thể đánh giá chính xác độ sâu mà khối u đã xâm lấn (phân giai đoạn T) và phát hiện các hạch bạch huyết trung thất bị di căn (phân giai đoạn N), điều này cực kỳ quan trọng để lên kế hoạch điều trị.
+Câu 40. Lớp áo ngoài của thực quản có chức năng chính là gì?
+A. Tiết dịch bôi trơn.
+B. Co bóp đẩy thức ăn.
+C. Kết nối thực quản với các cấu trúc xung quanh.
+D. Hấp thu chất dinh dưỡng.
+Đáp án: C
+Giải thích: Áo ngoài là lớp mô liên kết bao bọc mặt ngoài thực quản. Chức năng chính của nó là kết nối và neo giữ thực quản vào các cấu trúc xung quanh trong cổ và trung thất, đồng thời là đường đi cho các mạch máu, mạch bạch huyết và thần kinh lớn đi đến và đi từ thực quản.
+2.2. Lớp Niêm mạc và Dưới niêm mạc
+Câu 41. Loại biểu mô lót lòng thực quản là gì?
+A. Biểu mô trụ đơn tiết nhầy.
+B. Biểu mô vuông đơn.
+C. Biểu mô vảy tầng không sừng hóa.
+D. Biểu mô chuyển tiếp.
+Đáp án: C
+Giải thích: Niêm mạc thực quản được lót bởi biểu mô vảy tầng không sừng hóa. Cấu trúc nhiều lớp này giúp nó có khả năng chống chịu tốt với các sang chấn cơ học do viên thức ăn gây ra trong quá trình nuốt.
+Câu 42. "Đường Z" (Z-line) quan sát được khi nội soi thực quản là ranh giới giữa:
+A. Thực quản và hầu.
+B. Biểu mô vảy của thực quản và biểu mô trụ của dạ dày.
+C. Phần cơ vân và phần cơ trơn của thực quản.
+D. Niêm mạc thực quản và lớp dưới niêm mạc.
+Đáp án: B
+Giải thích: Tại chỗ nối dạ dày - thực quản, có một sự chuyển tiếp đột ngột về loại biểu mô. Niêm mạc thực quản màu hồng-xám, nhẵn (biểu mô vảy tầng) gặp niêm mạc dạ dày màu hồng đỏ, dạng nhung (biểu mô trụ đơn). Ranh giới này thường có dạng zic-zac không đều và được gọi là đường Z (Z-line) hay đường gai. Đây là một mốc giải phẫu nội soi quan trọng.
+Câu 43. Bệnh Barrett thực quản, một biến chứng của trào ngược dạ dày - thực quản mạn tính, là tình trạng:
+A. Teo lớp niêm mạc thực quản.
+B. Loét sâu tại đường Z.
+C. Biểu mô vảy tầng của thực quản bị thay thế bởi biểu mô trụ kiểu ruột.
+D. Tăng sản các tuyến nhầy ở lớp dưới niêm mạc.
+Đáp án: C
+Giải thích: Barrett thực quản là một tình trạng dị sản, trong đó biểu mô vảy tầng bình thường của phần dưới thực quản bị thay thế bằng biểu mô trụ chuyên biệt (kiểu ruột) để thích ứng với môi trường acid trào ngược từ dạ dày. Barrett thực quản được coi là một tổn thương tiền ung thư, làm tăng đáng kể nguy cơ ung thư biểu mô tuyến của thực quản.
+Câu 44. Chức năng của các sợi đàn hồi phong phú trong lớp dưới niêm mạc của thực quản là gì?
+A. Giúp co thắt thực quản.
+B. Giúp đóng lại lòng thực quản sau khi bị căng ra do nhu động.
+C. Giúp hấp thu vitamin.
+D. Giúp sản xuất acid.
+Đáp án: B
+Giải thích: Lớp dưới niêm mạc chứa rất nhiều sợi đàn hồi. Khi viên thức ăn đi qua, lòng thực quản giãn ra. Sau khi viên thức ăn đi qua, chính sự đàn hồi của các sợi này giúp lòng ống nhanh chóng co nhỏ lại về trạng thái nghỉ, sẵn sàng cho làn sóng nhu động tiếp theo.
+Câu 45. Lớp cơ niêm của thực quản có đặc điểm gì?
+A. Rất dày và phát triển ở phần trên thực quản.
+B. Bao gồm chủ yếu là lớp cơ dọc, thưa mỏng ở phần trên.
+C. Chỉ có lớp cơ vòng.
+D. Hoàn toàn không có ở thực quản.
+Đáp án: B
+Giải thích: Lớp cơ niêm nằm ở phần sâu nhất của lớp niêm mạc, ngay trên lớp dưới niêm mạc. Ở thực quản, nó bao gồm chủ yếu là các sợi cơ dọc và có đặc điểm là khá thưa và mỏng ở phần trên, dày dần lên ở phía dưới.
+Câu 46. Các nếp gấp dọc trong lòng thực quản có đặc điểm gì?
+A. Là các cấu trúc cố định, không thay đổi.
+B. Biến mất khi lòng ống bị căng ra.
+C. Chỉ có ở đoạn thực quản bụng.
+D. Chứa các nhú vị giác.
+Đáp án: B
+Giải thích: Ở trạng thái nghỉ, lòng thực quản xẹp lại và niêm mạc của nó tạo thành các nếp gấp dọc sâu. Các nếp gấp này cho phép lòng ống có thể giãn ra đáng kể để chứa viên thức ăn lớn. Khi thực quản căng ra trong quá trình nuốt, các nếp gấp này sẽ duỗi thẳng và biến mất.
+Câu 47. Trên hình ảnh nội soi, niêm mạc thực quản bình thường có màu sắc như thế nào so với niêm mạc dạ dày?
+A. Hồng-xám, nhẵn so với hồng đỏ.
+B. Hồng đỏ so với hồng-xám, nhẵn.
+C. Cả hai đều có màu hồng đỏ.
+D. Cả hai đều có màu trắng nhạt.
+Đáp án: A
+Giải thích: Niêm mạc thực quản có màu hồng-xám và nhẵn, trong khi niêm mạc dạ dày có màu hồng đỏ. Sự khác biệt này là do loại biểu mô và mức độ tưới máu khác nhau.
+Câu 48. Các tuyến nhầy trong lớp dưới niêm mạc thuộc loại tuyến gì?
+A. Tuyến ống đơn giản.
+B. Tuyến ống nang.
+C. Tuyến túi đơn.
+D. Tuyến ống chia nhánh.
+Đáp án: B
+Giải thích: Xác định các tuyến nhầy trong lớp dưới niêm mạc của thực quản thuộc loại tuyến ống nang.
+Câu 49. Lớp nào chịu trách nhiệm chính cho việc tạo ra các sóng nhu động đẩy thức ăn xuống dạ dày?
+A. Lớp niêm mạc.
+B. Lớp dưới niêm mạc.
+C. Lớp cơ niêm.
+D. Lớp cơ (cơ chính).
+Đáp án: D
+Giải thích: Lớp cơ, bao gồm lớp cơ vòng ở trong và lớp cơ dọc ở ngoài, chịu trách nhiệm chính cho việc tạo ra các co bóp nhịp nhàng (sóng nhu động) để đẩy viên thức ăn từ hầu xuống dạ dày. Lớp cơ niêm chỉ góp phần tạo các nếp gấp niêm mạc.
+2.3. Lớp Cơ và các Cơ thắt
+Câu 51. Sự phân bố loại cơ trong lớp cơ chính của thực quản từ trên xuống dưới là:
+A. Cơ trơn -> Cơ vân -> Hỗn hợp.
+B. Cơ vân -> Hỗn hợp -> Cơ trơn.
+C. Toàn bộ là cơ vân.
+D. Toàn bộ là cơ trơn.
+Đáp án: B
+Giải thích: Lớp cơ của thực quản có sự chuyển tiếp độc đáo về loại cơ. Ở một phần ba trên, nó là cơ vân (chịu sự điều khiển có ý thức ở giai đoạn đầu của nuốt). Ở phần ba giữa, cơ trơn và cơ vân xen kẽ nhau. Ở phần ba dưới, nó hoàn toàn là cơ trơn (hoạt động tự động).
+Câu 52. Một bệnh nhân mắc bệnh nhược cơ, một bệnh tự miễn ảnh hưởng đến các thụ thể acetylcholine tại synap thần kinh-cơ vân. Bệnh nhân này có khả năng bị khó nuốt ở đoạn nào của thực quản?
+A. Khó nuốt ở đoạn dưới, cảm giác thức ăn bị tắc ở ngực.
+B. Khó nuốt ở giai đoạn đầu, cảm giác khó đẩy thức ăn từ hầu xuống.
+C. Cả đoạn trên và đoạn dưới đều bị ảnh hưởng như nhau.
+D. Không ảnh hưởng đến chức năng nuốt.
+Đáp án: B
+Giải thích: Bệnh nhược cơ chủ yếu ảnh hưởng đến cơ vân. Do 1/3 trên của thực quản và các cơ vùng hầu được cấu tạo từ cơ vân, bệnh nhân sẽ gặp khó khăn trong việc khởi đầu quá trình nuốt, một hành động có sự tham gia của ý thức. Chức năng của 1/3 dưới thực quản, vốn là cơ trơn và được điều khiển bởi hệ thần kinh tự chủ, sẽ ít bị ảnh hưởng trực tiếp hơn.
+Câu 53. Cơ thắt thực quản trên (UES) được tạo thành chủ yếu bởi cấu trúc nào?
+A. Cơ nhẫn hầu và các sợi cơ vòng trên của thực quản.
+B. Chỉ có các sợi cơ dọc của thực quản.
+C. Trụ phải cơ hoành.
+D. Các sợi cơ chéo của dạ dày.
+Đáp án: A
+Giải thích: Cơ thắt thực quản trên là một vùng áp lực cao được tạo bởi sự co của cơ nhẫn hầu (phần dưới của cơ khít hầu dưới) và các sợi cơ vòng ở đầu trên của thực quản. Nó đóng vai trò ngăn không khí vào thực quản khi thở và mở ra khi nuốt.
+Câu 54. Cơ thắt thực quản dưới (LES) được mô tả là một "cơ thắt chức năng" vì:
+A. Nó không có cấu trúc cơ riêng biệt rõ ràng về mặt giải phẫu nhưng hoạt động như một cơ thắt.
+B. Nó chỉ hoạt động khi có thức ăn.
+C. Nó được cấu tạo hoàn toàn từ cơ vân.
+D. Nó không được thần kinh chi phối.
+Đáp án: A
+Giải thích: Không giống như cơ thắt môn vị có cấu trúc cơ vòng dày lên rõ rệt, cơ thắt thực quản dưới không phải là một cấu trúc giải phẫu riêng biệt. Nó là một vùng áp lực cao được tạo ra bởi sự phối hợp của nhiều yếu tố: trương lực của các sợi cơ vòng ở đầu dưới thực quản, sự kẹp của trụ phải cơ hoành, góc nhọn của chỗ nối dạ dày-thực quản (góc His), và dây chằng hoành-thực quản. Do đó, nó được gọi là một cơ thắt chức năng.
+Câu 55. Cấu trúc nào sau đây KHÔNG tham gia vào việc hình thành cơ thắt thực quản dưới (LES)?
+A. Cơ vòng ở đầu dưới thực quản.
+B. Các sợi của trụ phải cơ hoành.
+C. Cơ nhẫn hầu.
+D. Các sợi cơ vòng dạ dày quanh lỗ tâm vị.
+Đáp án: C
+Giải thích: Cơ thắt thực quản dưới được tạo thành bởi sự phối hợp của cơ vòng ở đầu dưới thực quản, các sợi của trụ phải cơ hoành quấn quanh, và các sợi cơ vòng của dạ dày quanh lỗ tâm vị. Cơ nhẫn hầu là thành phần chính của cơ thắt thực quản TRÊN.
+Câu 56. Ở phần sau trên của thực quản, lớp cơ dọc có một khiếm khuyết hình chữ V. Vùng này có ý nghĩa lâm sàng gì?
+A. Là nơi dễ hình thành túi thừa Zenker.
+B. Là nơi động mạch giáp dưới đi vào.
+C. Là nơi dễ bị thủng nhất khi nội soi.
+D. Là nơi bắt đầu của cơ trơn.
+Đáp án: A
+Giải thích: Lớp cơ dọc của thực quản không liên tục ở mặt sau, ngay dưới cơ khít hầu dưới. Nó tách thành hai bó tạo ra một vùng yếu hình tam giác (tam giác Killian), chỉ được che phủ bởi lớp cơ vòng và niêm mạc. Sự tăng áp lực trong hầu khi nuốt có thể đẩy niêm mạc và dưới niêm mạc chui qua vùng yếu này, tạo thành túi thừa Zenker. Mặc dù tài liệu chỉ mô tả khiếm khuyết hình chữ V 1, đây là cơ sở giải phẫu trực tiếp của bệnh lý này.
+Câu 57. Lớp cơ vòng của thực quản liên tục với lớp cơ nào của dạ dày?
+A. Lớp cơ dọc.
+B. Lớp cơ vòng.
+C. Lớp cơ chéo.
+D. Không liên tục với lớp cơ nào.
+Đáp án: C
+Giải thích: Ở chỗ nối dạ dày-thực quản, các sợi của lớp cơ vòng ở đầu dưới thực quản liên tiếp với lớp cơ chéo, là lớp cơ trong cùng của thành dạ dày.
+Câu 58. Chức năng chính của cơ thắt thực quản trên (UES) là gì?
+A. Ngăn trào ngược acid từ dạ dày.
+B. Đẩy thức ăn vào dạ dày.
+C. Ngăn không khí đi vào thực quản khi thở và ngăn trào ngược từ thực quản lên hầu.
+D. Tiết ra enzyme tiêu hóa.
+Đáp án: C
+Giải thích: Cơ thắt thực quản trên (UES) luôn đóng ở trạng thái nghỉ, tạo ra một rào cản áp lực cao. Chức năng của nó là ngăn không cho không khí từ đường thở đi vào thực quản trong quá trình hô hấp, và quan trọng hơn là ngăn chặn thức ăn hoặc dịch vị từ thực quản trào ngược trở lại vùng hầu họng, tránh nguy cơ hít sặc vào đường thở.
+Câu 59. Chức năng chính của cơ thắt thực quản dưới (LES) là gì?
+A. Ngăn không khí đi vào thực quản.
+B. Khởi động quá trình nuốt.
+C. Ngăn chặn trào ngược dịch vị và thức ăn từ dạ dày lên thực quản.
+D. Hấp thu nước và điện giải.
+Đáp án: C
+Giải thích: Cơ thắt thực quản dưới (LES) là hàng rào chống trào ngược quan trọng nhất. Nó duy trì một trương lực lúc nghỉ để giữ cho chỗ nối dạ dày-thực quản được đóng kín, ngăn không cho các chất có tính acid cao trong dạ dày trào ngược lên gây tổn thương niêm mạc thực quản. Nó chỉ giãn ra một cách tạm thời khi có sóng nhu động đẩy thức ăn đến.
+Câu 60. Các bó sợi cơ trơn nhỏ đi từ thực quản đến các cấu trúc như màng phổi, phế quản, màng ngoài tim được cho là có chức năng gì?
+A. Góp phần vào nhu động.
+B. Cố định thực quản vào các cấu trúc này.
+C. Dẫn truyền cảm giác đau.
+D. Tham gia vào hệ miễn dịch.
+Đáp án: B
+Giải thích: Sự tồn tại của "vài bó sợi cơ trơn nhỏ đi qua giữa thực quản và màng phổi trái hoặc phế quản chính trái, khí quản, màng ngoài tim hoặc động mạch chủ". Chúng đôi khi được coi là có vai trò cố định, neo giữ thực quản vào các cấu trúc lân cận trong trung thất.
+Phần III: Cấp máu, Dẫn lưu Tĩnh mạch và Bạch huyết
+3.. Cấp máu Động mạch
+Câu 61. Động mạch chính cấp máu cho thực quản đoạn cổ là nhánh của động mạch nào?
+A. Động mạch cảnh chung.
+B. Động mạch dưới đòn.
+C. Động mạch giáp trên.
+D. Động mạch giáp dưới.
+Đáp án: D
+Giải thích: Thực quản đoạn cổ nhận máu chủ yếu từ các nhánh của động mạch giáp dưới, một nhánh của thân giáp-cổ từ động mạch dưới đòn.
+Câu 62. Thực quản đoạn ngực được cấp máu bởi các nhánh trực tiếp từ cấu trúc nào?
+A. Động mạch phổi.
+B. Động mạch chủ ngực.
+C. Động mạch gian sườn trên.
+D. Động mạch vú trong.
+Đáp án: B
+Giải thích: Đoạn thực quản dài nhất, đoạn ngực, được cấp máu bởi nhiều nhánh nhỏ. Các nhánh này bao gồm các nhánh phế quản và các nhánh thực quản tách ra trực tiếp từ mặt trước của động mạch chủ ngực.
+Câu 63. Thực quản đoạn bụng nhận máu từ nhánh của động mạch nào sau đây?
+A. Động mạch lách.
+B. Động mạch gan chung.
+C. Động mạch vị trái.
+D. Động mạch hoành dưới trái.
+Đáp án: C
+Giải thích: Thực quản đoạn bụng và phần dưới cùng của đoạn ngực được cấp máu bởi các nhánh thực quản đi lên từ động mạch vị trái. Động mạch vị trái là một trong ba nhánh chính của động mạch thân tạng.
+Câu 64. Trong phẫu thuật cắt thực quản và tạo hình bằng ống dạ dày, việc bảo tồn động mạch nào là tối quan trọng để đảm bảo sự sống của ống dạ dày được đưa lên thay thế?
+A. Động mạch vị trái và vị ngắn.
+B. Động mạch vị phải và vị mạc nối phải.
+C. Động mạch lách.
+D. Động mạch gan riêng.
+Đáp án: B
+Giải thích: Khi tạo hình thực quản bằng dạ dày, phẫu thuật viên thường phải cắt đi các nguồn cấp máu chính cho phần đáy và bờ cong nhỏ (động mạch vị trái, vị ngắn). Để ống dạ dày mới có thể sống, nó phải dựa vào nguồn cấp máu từ bờ cong lớn, chủ yếu là từ động mạch vị mạc nối phải, và đôi khi là động mạch vị phải. Câu hỏi này đòi hỏi suy luận dựa trên kiến thức về cấp máu cho dạ dày và nguyên tắc phẫu thuật, liên hệ với sự cấp máu cho thực quản đoạn bụng từ động mạch vị trái.
+Câu 65. Hệ thống cấp máu cho thực quản có đặc điểm gì?
+A. Được cấp máu bởi một động mạch lớn duy nhất.
+B. Có hệ thống tuần hoàn bàng hệ rất phong phú, khó bị thiếu máu.
+C. Được cấp máu theo từng đoạn từ các nguồn khác nhau (giáp dưới, chủ ngực, vị trái).
+D. Chỉ nhận máu từ các nhánh của động mạch dưới đòn.
+Đáp án: C
+Giải thích: Thực quản không có một cuống mạch riêng biệt mà nhận máu theo từng đoạn từ các nguồn động mạch lân cận: động mạch giáp dưới cho đoạn cổ, các nhánh từ động mạch chủ ngực cho đoạn ngực, và các nhánh từ động mạch vị trái và hoành dưới trái cho đoạn bụng và ngực dưới. Sự cấp máu theo đoạn này làm cho thực quản, đặc biệt là đoạn ngực, dễ bị thiếu máu cục bộ nếu các nhánh nhỏ này bị tổn thương trong phẫu thuật.
+3.2. Dẫn lưu Tĩnh mạch và Vòng nối Cửa-Chủ
+Câu 66. Máu tĩnh mạch từ thực quản đoạn bụng đổ về hệ thống tĩnh mạch nào?
+A. Hệ tĩnh mạch chủ trên qua tĩnh mạch đơn.
+B. Hệ tĩnh mạch chủ dưới qua tĩnh mạch hoành.
+C. Hệ tĩnh mạch cửa qua tĩnh mạch vị trái.
+D. Hệ tĩnh mạch phổi.
+Đáp án: C
+Giải thích: Các tĩnh mạch ở phần dưới thực quản, bao gồm cả đoạn bụng, đổ vào tĩnh mạch vị trái. Tĩnh mạch vị trái là một nhánh của tĩnh mạch cửa. Do đó, máu từ vùng này được dẫn lưu về hệ thống tĩnh mạch cửa của gan.
+Câu 67. Máu tĩnh mạch từ thực quản đoạn ngực và cổ chủ yếu đổ về hệ thống tĩnh mạch nào?
+A. Hệ tĩnh mạch cửa.
+B. Hệ tĩnh mạch chủ trên.
+C. Hệ tĩnh mạch chủ dưới.
+D. Hệ tĩnh mạch phổi.
+Đáp án: B
+Giải thích: Máu từ thực quản đoạn ngực đổ vào các tĩnh mạch đơn, bán đơn, gian sườn và phế quản, tất cả cuối cùng đều đổ về tĩnh mạch chủ trên. Máu từ đoạn cổ đổ vào tĩnh mạch giáp dưới, cũng thuộc hệ thống tĩnh mạch chủ trên.
+Câu 68. Một bệnh nhân 55 tuổi, có tiền sử nghiện rượu lâu năm, được chẩn đoán xơ gan. Bệnh nhân nhập viện vì nôn ra máu đỏ tươi lượng nhiều. Tình trạng này rất có thể là do vỡ các tĩnh mạch bị giãn ở thực quản. Cơ chế giải phẫu bệnh sinh của hiện tượng này là gì?
+A. Tăng áp lực động mạch chủ gây vỡ các nhánh động mạch thực quản.
+B. Ung thư thực quản gây loét và chảy máu.
+C. Tăng áp lực tĩnh mạch cửa làm máu chảy ngược vào các tĩnh mạch thực quản, gây giãn và vỡ.
+D. Rối loạn đông máu do suy gan gây chảy máu tự phát từ niêm mạc.
+Đáp án: C
+Giải thích: Đây là một ca lâm sàng kinh điển của vỡ giãn tĩnh mạch thực quản. Ở bệnh nhân xơ gan, dòng máu qua gan bị cản trở, gây tăng áp lực trong hệ tĩnh mạch cửa. Để giảm áp, máu tìm các đường đi tắt (vòng nối) để trở về hệ tuần hoàn chủ. Một trong những vòng nối quan trọng nhất là vòng nối cửa-chủ tại thực quản dưới. Máu từ tĩnh mạch vị trái (hệ cửa) bị tăng áp sẽ chảy ngược vào đám rối tĩnh mạch dưới niêm mạc của thực quản, sau đó đổ lên các tĩnh mạch đơn (hệ chủ). Dòng chảy lớn này làm các tĩnh mạch mỏng manh ở dưới niêm mạc phình to ra, tạo thành các búi giãn tĩnh mạch. Các búi này rất dễ vỡ, gây xuất huyết tiêu hóa ồ ạt và đe dọa tính mạng.
+Câu 69. Sự thông nối giữa hệ tĩnh mạch cửa và hệ tĩnh mạch chủ tại thực quản xảy ra ở đâu?
+A. Tại đám rối tĩnh mạch dưới niêm mạc ở phần dưới thực quản.
+B. Tại đám rối tĩnh mạch quanh thực quản ở đoạn cổ.
+C. Giữa tĩnh mạch vị phải và tĩnh mạch đơn.
+D. Giữa tĩnh mạch lách và tĩnh mạch hoành dưới.
+Đáp án: A
+Giải thích: Vòng nối cửa-chủ xảy ra bên trong thành thực quản, cụ thể là tại đám rối tĩnh mạch dưới niêm mạc. Tại đây, các nhánh từ tĩnh mạch vị trái (hệ cửa) nối với các nhánh đổ về tĩnh mạch đơn (hệ chủ). Bình thường, dòng chảy này không đáng kể. Nhưng khi có tăng áp cửa, nó trở thành một đường dẫn lưu chính.
+Câu 70. Ngoài thực quản, vị trí nào sau đây cũng là một vị trí có vòng nối cửa-chủ quan trọng?
+A. Quanh rốn (tĩnh mạch cạnh rốn và tĩnh mạch thượng vị).
+B. Phổi.
+C. Não.
+D. Thận.
+Đáp án: A
+Giải thích: Có nhiều vị trí vòng nối cửa-chủ trong cơ thể. Ngoài thực quản, các vị trí quan trọng khác bao gồm: quanh rốn (gây dấu hiệu "đầu sứa"), trực tràng (gây trĩ nội), và vùng sau phúc mạc. Câu hỏi này kiểm tra kiến thức mở rộng về hệ quả của tăng áp cửa.
+Câu 71. Máu tĩnh mạch từ thực quản đầu tiên chảy vào đám rối nào?
+A. Đám rối quanh thực quản.
+B. Đám rối dưới niêm mạc.
+C. Đám rối trong lớp cơ.
+D. Trực tiếp vào tĩnh mạch đơn.
+Đáp án: B
+Giải thích: Máu tĩnh mạch từ các lớp trong của thành thực quản trước hết được thu thập vào một mạng lưới tĩnh mạch phong phú trong lớp dưới niêm mạc (đám rối dưới niêm mạc). Từ đó, máu mới xuyên qua lớp cơ để đổ vào đám rối tĩnh mạch quanh thực quản ở bên ngoài.
+Câu 72. Tĩnh mạch nào sau đây KHÔNG phải là nơi dẫn lưu trực tiếp của các tĩnh mạch thực quản?
+A. Tĩnh mạch giáp dưới.
+B. Tĩnh mạch đơn.
+C. Tĩnh mạch vị trái.
+D. Tĩnh mạch chủ dưới.
+Đáp án: D
+Giải thích: Máu tĩnh mạch thực quản đổ về hệ chủ trên (qua TM giáp dưới, TM đơn, TM gian sườn, TM phế quản) và hệ cửa (qua TM vị trái). Nó không có dẫn lưu trực tiếp vào tĩnh mạch chủ dưới.
+Bảng Tóm tắt Giải phẫu Phân đoạn và Ứng dụng Lâm sàng của Thực quản
+
+Đoạn ,Động mạch Cấp máu Chính,Dẫn lưu Tĩnh mạch (Hệ),Chặng Hạch Bạch huyết,Ý nghĩa Lâm sàng Nổi bật
+Cổ,ĐM Giáp dưới,TM Giáp dưới (Hệ chủ),"Hạch cổ sâu, cạnh khí quản",Nguy cơ tổn thương TK thanh quản quặt ngược trong phẫu thuật; Túi thừa Zenker.
+Ngực,Nhánh ĐM chủ ngực/phế quản,TM đơn/bán đơn (Hệ chủ),Hạch trung thất sau,"Chèn ép do u (khí quản, phế quản), chèn ép do tim to; Siêu âm tim qua TQ; Đau quy chiếu giống đau tim."
+Bụng,ĐM Vị trái,TM Vị trái (Hệ cửa),"Hạch vị trái, cạnh tâm vị, tạng",Vòng nối cửa-chủ (giãn TM thực quản); Bệnh trào ngược (GERD); Thoát vị hoành.
+
+Câu 73. Dựa vào bảng tóm tắt trên, bệnh lý giãn tĩnh mạch thực quản do tăng áp cửa có cơ sở giải phẫu là do dẫn lưu tĩnh mạch của đoạn thực quản nào đổ về hệ cửa?
+A. Đoạn cổ.
+B. Đoạn ngực.
+C. Đoạn bụng.
+D. Toàn bộ thực quản.
+Đáp án: C
+Giải thích: Như bảng tóm tắt và các giải thích trước đã nêu, chỉ có đoạn thực quản bụng (và phần thấp nhất của đoạn ngực) có máu tĩnh mạch đổ về tĩnh mạch vị trái, một phần của hệ tĩnh mạch cửa. Chính sự kết nối này là nền tảng cho sự hình thành vòng nối cửa-chủ và bệnh lý giãn tĩnh mạch thực quản khi có tăng áp cửa.
+3.3. Dẫn lưu Bạch huyết
+Câu 74. Hệ thống bạch huyết của thực quản có một đặc điểm cấu trúc quan trọng, giải thích cho hiện tượng di căn xa trong ung thư. Đó là đặc điểm nào?
+A. Hệ thống bạch huyết rất nghèo nàn.
+B. Có một mạng lưới bạch huyết dưới niêm mạc trải dài, liên tục theo chiều dọc.
+C. Các mạch bạch huyết có van một chiều ngăn chặn di căn ngược dòng.
+D. Bạch huyết chỉ đổ về một nhóm hạch duy nhất.
+Đáp án: B
+Giải thích: Thực quản có một mạng lưới mạch bạch huyết rất phong phú và đặc biệt là liên tục trong lớp dưới niêm mạc, chạy dọc suốt chiều dài của nó. Đặc điểm này cho phép các tế bào ung thư dễ dàng di chuyển một khoảng cách dài trong thành thực quản trước khi xâm nhập vào các hạch bạch huyết. Điều này giải thích tại sao ung thư ở thực quản dưới có thể di căn đến các hạch ở cổ và ngược lại (di căn nhảy cóc), làm cho việc điều trị và tiên lượng trở nên phức tạp.
+Câu 75. Bạch huyết từ thực quản đoạn cổ chủ yếu đổ về nhóm hạch nào?
+A. Hạch trung thất sau.
+B. Hạch nách.
+C. Hạch cổ sâu và hạch cạnh khí quản.
+D. Hạch thân tạng.
+Đáp án: C
+Giải thích: Theo sự phân bố khu vực, các mạch bạch huyết từ thực quản đoạn cổ sẽ dẫn lưu về các hạch bạch huyết lân cận, đó là các hạch cổ sâu và các hạch cạnh khí quản.
+Câu 76. Một khối u ở 1/3 dưới thực quản (đoạn bụng) có khả năng di căn đến nhóm hạch nào đầu tiên?
+A. Hạch cổ sâu.
+B. Hạch trung thất sau.
+C. Hạch vị trái và hạch cạnh tâm vị.
+D. Hạch rốn phổi.
+Đáp án: C
+Giải thích: Bạch huyết từ thực quản đoạn bụng theo đường đi của các mạch máu, chủ yếu đổ về các hạch nằm dọc theo động mạch vị trái và các hạch quanh vùng tâm vị của dạ dày (hạch cạnh tâm vị phải và trái), cũng như các hạch tạng.
+Câu 77. Bạch huyết từ thực quản đoạn ngực dẫn lưu đến đâu?
+A. Hạch cổ sâu.
+B. Hạch trung thất sau.
+C. Hạch vị trái.
+D. Trực tiếp vào tĩnh mạch chủ trên.
+Đáp án: B
+Giải thích: Thực quản đoạn ngực nằm trong trung thất sau, do đó hệ thống bạch huyết của nó sẽ đổ về các hạch bạch huyết trong khu vực này, tức là các hạch trung thất sau.
+Câu 78. "Di căn nhảy cóc" trong ung thư thực quản có nghĩa là:
+A. Tế bào ung thư di căn trực tiếp vào xương.
+B. Tìm thấy hạch di căn ở vị trí xa khối u nguyên phát trong khi các hạch gần hơn lại không bị ảnh hưởng.
+C. Ung thư di căn đồng thời đến gan và phổi.
+D. Khối u xâm lấn trực tiếp qua cơ hoành.
+Đáp án: B
+Giải thích: "Di căn nhảy cóc" là một thuật ngữ mô tả hiện tượng tế bào ung thư bỏ qua các chặng hạch bạch huyết khu vực gần khối u để di căn đến các chặng hạch ở xa hơn. Hiện tượng này đặc biệt phổ biến trong ung thư thực quản do mạng lưới bạch huyết dưới niêm mạc liên tục theo chiều dọc, cho phép tế bào ung thư "du hành" một quãng dài trước khi thoát ra.
+Câu 79. Một số mạch bạch huyết từ thực quản có thể đổ trực tiếp vào cấu trúc nào?
+A. Tĩnh mạch chủ trên.
+B. Động mạch chủ.
+C. Ống ngực.
+D. Tim.
+Đáp án: C
+Giải thích: Ống ngực là mạch bạch huyết lớn nhất cơ thể, chạy dọc trong trung thất sau, ngay sau thực quản. Do sự gần gũi này, một số mạch bạch huyết từ thực quản, đặc biệt là từ đoạn ngực, có thể đổ trực tiếp vào ống ngực mà không cần đi qua các hạch trung gian.
+Câu 80. Tại sao việc đánh giá hạch bạch huyết lại cực kỳ quan trọng trong việc lập kế hoạch điều trị ung thư thực quản?
+A. Vì nó quyết định bệnh nhân có cần xạ trị hay không.
+B. Vì sự di căn hạch lan rộng đòi hỏi phẫu thuật triệt để hơn (cắt bỏ thực quản và nạo vét hạch rộng rãi) và thường cần điều trị bổ trợ (hóa/xạ trị).
+C. Vì nó giúp xác định loại hóa chất sẽ sử dụng.
+D. Vì nó không có ý nghĩa quan trọng.
+Đáp án: B
+Giải thích: Do đặc tính di căn sớm và lan rộng theo đường bạch huyết, việc xác định chính xác mức độ di căn hạch (giai đoạn N) là yếu tố tiên quyết để lựa chọn phương pháp điều trị. Nếu ung thư còn khu trú, phẫu thuật có thể đủ. Nhưng nếu đã có di căn hạch, đặc biệt là di căn xa, phác đồ điều trị thường phải kết hợp đa mô thức: hóa-xạ trị trước mổ để thu nhỏ u và tiêu diệt vi di căn, sau đó là phẫu thuật cắt thực quản kèm nạo vét hạch ở nhiều vùng (cổ, ngực, bụng).
+Phần IV: Chi phối Thần kinh và Ứng dụng Lâm sàng
+4.1. Chi phối Thần kinh
+Câu 81. Cơ vân ở 1/3 trên thực quản và cơ nhẫn hầu được chi phối vận động bởi các sợi thần kinh xuất phát từ nhân nào trong thân não?
+A. Nhân lưng thần kinh X.
+B. Nhân hoài nghi.
+C. Nhân bó đơn độc.
+D. Nhân hạ thiệt.
+Đáp án: B
+Giải thích: Các sợi vận động chi phối cho cơ vân của vùng hầu, thanh quản và 1/3 trên thực quản xuất phát từ các nơron trong nhân hoài nghi. Các sợi trục này đi trong dây thần kinh X và các nhánh của nó như thần kinh thanh quản quặt ngược.
+Câu 82. Cơ trơn ở 2/3 dưới thực quản nhận sự chi phối đối giao cảm (trước hạch) từ nhân nào?
+A. Nhân hoài nghi.
+B. Nhân lưng thần kinh X.
+C. Nhân tủy của thần kinh sinh ba.
+D. Nhân giao cảm trung gian bên.
+Đáp án: B
+Giải thích: Các sợi đối giao cảm trước hạch chi phối cho cơ trơn và các tuyến của các tạng trong ngực và bụng, bao gồm cả 2/3 dưới thực quản, xuất phát từ nhân lưng của thần kinh X. Các sợi này sẽ synap với các nơron sau hạch nằm trong đám rối thần kinh trong thành thực quản (đám rối áo cơ).
+Câu 83. Chức năng chính của các sợi giao cảm đến thực quản là gì?
+A. Gây co thắt cơ trơn và tăng nhu động.
+B. Kích thích tiết dịch nhầy.
+C. Vận mạch (điều hòa lưu lượng máu) và dẫn truyền cảm giác đau nội tạng.
+D. Chi phối vận động cho cơ vân.
+Đáp án: C
+Giải thích: Hệ giao cảm có vai trò chính trong việc chi phối các mạch máu của thực quản (vận mạch). Ngoài ra, một chức năng cực kỳ quan trọng của nó là dẫn truyền các sợi cảm giác nội tạng, đặc biệt là cảm giác đau, từ thực quản về tủy sống.
+Câu 84. Thần kinh thanh quản quặt ngược là nhánh của thần kinh nào và chi phối chủ yếu cho phần nào của thực quản?
+A. Nhánh của thần kinh X, chi phối cơ vân 1/3 trên.
+B. Nhánh của thần kinh hoành, chi phối cơ trơn 1/3 dưới.
+C. Nhánh của thân giao cảm, chi phối mạch máu.
+D. Nhánh của thần kinh lưỡi hầu, chi phối cảm giác.
+Đáp án: A
+Giải thích: Thần kinh thanh quản quặt ngược là một nhánh quan trọng của thần kinh X (phế vị). Nó mang các sợi vận động từ nhân hoài nghi đến chi phối các cơ nội tại của thanh quản (để phát âm) và cơ nhẫn hầu cùng cơ vân của 1/3 trên thực quản (để nuốt).
+Câu 85. Các sợi đối giao cảm sau hạch chi phối cơ trơn thực quản nằm ở đâu?
+A. Trong hạch giao cảm cạnh sống.
+B. Trong hạch dưới của thần kinh X.
+C. Trong đám rối áo cơ (Auerbach) nằm giữa lớp cơ vòng và cơ dọc.
+D. Trong đám rối dưới niêm mạc (Meissner).
+Đáp án: C
+Giải thích: Các sợi đối giao cảm trước hạch từ nhân lưng thần kinh X đi đến thành thực quản và synap với các nơron sau hạch. Thân của các nơron sau hạch này tạo thành các hạch nhỏ nằm trong thành ruột, chủ yếu là trong đám rối áo cơ (đám rối Meissner chủ yếu điều hòa tiết dịch và dòng máu niêm mạc). Các sợi trục sau hạch từ đám rối áo cơ sẽ trực tiếp chi phối cho lớp cơ trơn, điều hòa nhu động.
+4.2. Case Lâm sàng - Rối loạn Vận động
+Câu 86. Một bệnh nhân nam 40 tuổi đến khám vì khó nuốt cả thức ăn đặc và lỏng trong nhiều tháng, thường xuyên bị nôn ra thức ăn chưa tiêu hóa từ bữa trước, và sút 5 kg. X-quang ngực cho thấy hình ảnh thực quản giãn to và có mức dịch-khí. Chẩn đoán có khả năng nhất là gì?
+A. Ung thư thực quản.
+B. Trào ngược dạ dày - thực quản (GERD).
+C. Co thắt tâm vị.
+D. Túi thừa Zenker.
+Đáp án: C
+Giải thích: Ca lâm sàng này mô tả các triệu chứng kinh điển của bệnh co thắt tâm vị: khó nuốt (với cả đặc và lỏng là dấu hiệu của rối loạn vận động), nôn ra thức ăn không tiêu (do ứ đọng trong thực quản), và sút cân. Hình ảnh X-quang thực quản giãn to do ứ đọng và mất nhu động càng củng cố chẩn đoán này.
+Câu 87. Cơ chế bệnh sinh cơ bản của bệnh co thắt tâm vị là gì?
+A. Sự phì đại của cơ thắt thực quản dưới.
+B. Sự thoái hóa của các tế bào thần kinh trong đám rối áo cơ, dẫn đến mất nhu động và cơ thắt dưới không giãn ra được.
+C. Sự chèn ép từ bên ngoài vào thực quản.
+D. Phản ứng dị ứng với thức ăn gây co thắt.
+Đáp án: B
+Giải thích: Nguyên nhân cốt lõi của co thắt tâm vị là sự phá hủy và thoái hóa các nơron thần kinh, đặc biệt là các nơron ức chế (sản xuất nitric oxide), trong đám rối áo cơ ở phần dưới thực quản. Hậu quả là cơ thắt thực quản dưới mất khả năng giãn ra một cách bình thường khi nuốt và toàn bộ phần thân thực quản bên trên mất đi sóng nhu động đẩy hiệu quả.
+Câu 88. Phương pháp nào được coi là "tiêu chuẩn vàng" để xác nhận chẩn đoán co thắt tâm vị?
+A. Nội soi thực quản.
+B. Chụp X-quang thực quản có uống baryt.
+C. Đo áp lực thực quản.
+D. Siêu âm bụng.
+Đáp án: C
+Giải thích: Trong khi nội soi và X-quang baryt có thể gợi ý chẩn đoán, đo áp lực thực quản là xét nghiệm xác định. Nó sẽ cho thấy các dấu hiệu đặc trưng: tăng áp lực lúc nghỉ của cơ thắt thực quản dưới (LES), sự giãn không hoàn toàn của LES khi nuốt, và không có sóng nhu động ở thân thực quản.
+Câu 89. Một bệnh nhân lớn tuổi, thể trạng yếu, không phù hợp cho phẫu thuật, được chẩn đoán co thắt tâm vị. Phương pháp điều trị thay thế, ít xâm lấn nào có thể được áp dụng?
+A. Cắt bỏ thực quản.
+B. Uống thuốc kháng acid.
+C. Tiêm độc tố botulinum (Botox) vào cơ thắt thực quản dưới qua nội soi.
+D. Đặt stent thực quản.
+Đáp án: C
+Giải thích: Độc tố botulinum hoạt động bằng cách ngăn chặn sự giải phóng acetylcholine tại các đầu tận cùng thần kinh vận động, gây liệt cơ. Tiêm Botox vào cơ thắt thực quản dưới sẽ làm yếu cơ thắt, giúp nó giãn ra và làm giảm triệu chứng khó nuốt. Đây là một giải pháp tạm thời, hiệu quả trong vài tháng, và thường dành cho những bệnh nhân có nguy cơ cao khi thực hiện các thủ thuật xâm lấn hơn như nong bằng bóng hay phẫu thuật mở cơ.
+Câu 90. Một bệnh nhân bị đột quỵ thân não gây tổn thương nhân hoài nghi. Bệnh nhân này có thể gặp phải loại rối loạn nuốt nào?
+A. Cơ thắt thực quản dưới không giãn (giống achalasia).
+B. Giảm sự thư giãn của cơ nhẫn hầu và phần trên thực quản, gây khó nuốt vùng hầu họng.
+C. Tăng nhu động thực quản.
+D. Trào ngược dạ dày - thực quản nặng.
+Đáp án: B
+Giải thích: Nhân hoài nghi chi phối vận động cho cơ vân của hầu và 1/3 trên thực quản, bao gồm cả cơ nhẫn hầu (thành phần chính của UES). Tổn thương nhân này do đột quỵ sẽ làm giảm khả năng thư giãn của cơ thắt thực quản trên, gây khó khăn cho việc đẩy thức ăn từ hầu vào thực quản (khó nuốt khởi đầu).
+4.3. Case Lâm sàng - Tổn thương và Bệnh lý
+Câu 91. Một bệnh nhân bị ung thư biểu mô vảy ở 1/3 giữa thực quản. Gần đây, bệnh nhân xuất hiện triệu chứng ho sặc sụa mỗi khi ăn uống, kèm theo các đợt viêm phổi tái diễn. Biến chứng nào có khả năng nhất đã xảy ra?
+A. Di căn gan.
+B. Rò khí quản - thực quản.
+C. Tắc nghẽn thực quản hoàn toàn.
+D. Vỡ giãn tĩnh mạch thực quản.
+Đáp án: B
+Giải thích: Thực quản đoạn ngực nằm ngay sau khí quản và phế quản chính trái. Một khối u ở thành trước của thực quản có thể xâm lấn trực tiếp vào thành sau của khí quản hoặc phế quản, tạo ra một đường thông bất thường (đường rò) giữa hai cơ quan này. Khi đó, thức ăn và nước bọt từ thực quản sẽ tràn vào đường thở, gây ho sặc và viêm phổi hít. Đây là một biến chứng nặng và tiên lượng xấu của ung thư thực quản.
+Câu 92. Trong quá trình phẫu thuật cắt toàn bộ tuyến giáp, phẫu thuật viên phải hết sức cẩn thận để không làm tổn thương thần kinh thanh quản quặt ngược. Thần kinh này nằm ở đâu?
+A. Phía trước khí quản.
+B. Trong bao cảnh.
+C. Trong rãnh giữa khí quản và thực quản.
+D. Phía sau cột sống.
+Đáp án: C
+Giải thích: Đây là một câu hỏi lặp lại kiến thức quan trọng về liên quan giải phẫu. Thần kinh thanh quản quặt ngược chạy trong rãnh khí quản - thực quản, ngay sau tuyến giáp. Vị trí này làm nó trở thành cấu trúc dễ bị tổn thương nhất trong phẫu thuật tuyến giáp, dẫn đến khàn tiếng hoặc khó thở nếu bị tổn thương cả hai bên.
+Câu 93. Một bệnh nhân nuốt phải xương cá và cảm thấy đau nhói, nuốt vướng. Khi nội soi, bác sĩ thấy xương cá cắm vào niêm mạc thực quản ngay sau cung động mạch chủ. Nếu xương cá đâm thủng thành thực quản tại vị trí này, cấu trúc nào có nguy cơ bị tổn thương cao nhất?
+A. Cung động mạch chủ.
+B. Khí quản.
+C. Tim.
+D. Phổi trái.
+Đáp án: A
+Giải thích: Chỗ hẹp thứ hai của thực quản là do cung động mạch chủ bắt chéo. Tại vị trí này, hai cấu trúc nằm sát nhau. Một dị vật sắc nhọn như xương cá nếu đâm thủng thành thực quản có thể gây tổn thương trực tiếp cho cung động mạch chủ, dẫn đến một biến chứng thảm khốc là rò động mạch chủ - thực quản, gây xuất huyết ồ ạt và tử vong nhanh chóng.
+Câu 94. Tại sao ung thư thực quản thường được phát hiện ở giai đoạn muộn và có tiên lượng xấu?
+A. Vì thực quản không có dây thần kinh cảm giác.
+B. Vì thực quản có khả năng co giãn lớn, các triệu chứng như khó nuốt chỉ xuất hiện khi lòng ống đã bị hẹp đáng kể, và lớp áo ngoài lỏng lẻo cho phép u xâm lấn sớm.
+C. Vì ung thư thực quản không bao giờ di căn.
+D. Vì không có phương pháp nào để chẩn đoán sớm.
+Đáp án: B
+Giải thích: Có hai lý do giải phẫu chính. Thứ nhất, lòng thực quản có thể giãn rộng, do đó khối u phải phát triển khá lớn, làm hẹp trên 2/3 chu vi lòng ống thì bệnh nhân mới bắt đầu có triệu chứng khó nuốt rõ ràng. Thứ hai, như đã đề cập, việc thiếu lớp thanh mạc và chỉ có lớp áo ngoài lỏng lẻo ở đoạn ngực khiến khối u dễ dàng xâm lấn các cấu trúc trung thất quan trọng từ sớm.
+Câu 95. Một bệnh nhân bị thoát vị hoành trượt. Điều này có nghĩa là cấu trúc nào đã di chuyển lên lồng ngực qua lỗ thực quản?
+A. Chỉ có phần đáy vị của dạ dày.
+B. Chỗ nối dạ dày - thực quản và một phần dạ dày.
+C. Toàn bộ dạ dày.
+D. Một quai ruột non.
+Đáp án: B
+Giải thích: Thoát vị hoành trượt là loại phổ biến nhất. Nó xảy ra khi chỗ nối dạ dày-thực quản và phần tâm vị của dạ dày trượt lên trên cơ hoành vào trong lồng ngực. Điều này thường liên quan đến sự yếu đi của dây chằng hoành-thực quản và sự giãn rộng của lỗ thực quản cơ hoành.
+4.4. Case Lâm sàng - Đau quy chiếu
+Câu 96. Một bệnh nhân nam 60 tuổi, có nhiều yếu tố nguy cơ tim mạch, nhập viện vì đau ngực dữ dội sau xương ức, lan ra sau lưng. Tuy nhiên, điện tâm đồ, men tim và các xét nghiệm tim mạch khác đều bình thường. Bác sĩ nghi ngờ nguyên nhân cơn đau là từ thực quản (ví dụ: co thắt thực quản lan tỏa). Cơ sở giải phẫu thần kinh nào giải thích cho sự nhầm lẫn này?
+A. Thực quản và tim nằm cạnh nhau trong lồng ngực.
+B. Cả hai đều được chi phối bởi thần kinh X.
+C. Các sợi cảm giác đau nội tạng từ tim và thực quản đều đi về cùng một đoạn tủy sống (T1-T4).
+D. Cơn đau thực quản luôn có tính chất giống hệt cơn đau tim.
+Đáp án: C
+Giải thích: Hiện tượng đau quy chiếu xảy ra khi não bộ không phân biệt được chính xác nguồn gốc của tín hiệu đau từ các cơ quan nội tạng khác nhau. Cả tim và thực quản đều gửi các sợi thần kinh cảm giác đau (đi theo đường giao cảm) về các sừng sau của tủy sống ở cùng các đoạn ngực trên (khoảng T1-T4/T5). Do sự hội tụ của các tín hiệu này lên cùng các nơron đường dẫn truyền lên đồi thị, não bộ "diễn giải" cơn đau có nguồn gốc từ thực quản thành cơn đau ở vùng da tương ứng, vốn thường liên quan đến tim. Đây là cơ sở thần kinh cho việc đau thực quản có thể bắt chước hoàn hảo cơn đau thắt ngực.
+Câu 97. Các sợi thần kinh nào chịu trách nhiệm dẫn truyền cảm giác đau từ thực quản?
+A. Các sợi đối giao cảm trong thần kinh X.
+B. Các sợi giao cảm đi về các đoạn tủy ngực trên.
+C. Các sợi thần kinh hoành.
+D. Các sợi thần kinh gian sườn.
+Đáp án: B
+Giải thích: Trong khi thần kinh X mang các sợi cảm giác chung (căng, giãn), cảm giác đau nội tạng đặc hiệu của thực quản được dẫn truyền chủ yếu theo các sợi thần kinh giao cảm. Các sợi này đi ngược về các hạch giao cảm cạnh sống và sau đó vào tủy sống ở các mức ngực trên.
+Câu 98. Do sự chi phối cảm giác chung, cơn đau do co thắt thực quản có thể lan đến đâu, ngoài vùng sau xương ức?
+A. Chỉ lan xuống bụng.
+B. Có thể lan lên cổ, hàm, và cánh tay.
+C. Chỉ đau tại một điểm cố định.
+D. Lan ra vùng thắt lưng.
+Đáp án: B
+Giải thích: Vì các đoạn tủy T1-T4 cũng nhận cảm giác từ vùng ngực, vai, và mặt trong cánh tay, cơn đau nội tạng có nguồn gốc từ thực quản (hoặc tim) có thể được quy chiếu đến các vùng này, gây ra các kiểu lan tỏa điển hình như lan lên cổ, hàm dưới, hoặc lan dọc mặt trong cánh tay trái, giống hệt như trong nhồi máu cơ tim.
+Câu 99. Một bệnh nhân bị GERD nặng mô tả cảm giác "nóng rát sau xương ức". Cảm giác này là do:
+A. Sự co thắt của cơ tim.
+B. Sự kích thích của acid dạ dày lên các đầu mút thần kinh cảm giác trong niêm mạc thực quản.
+C. Sự thiếu máu cục bộ của thực quản.
+D. Sự căng giãn của thành thực quản.
+Đáp án: B
+Giải thích: Nóng rát sau xương ức là triệu chứng kinh điển của GERD. Nó không liên quan đến tim. Cảm giác nóng rát này là do acid và pepsin từ dạ dày trào ngược lên, gây kích thích hóa học và tổn thương các đầu mút thần kinh cảm giác đau trong lớp niêm mạc và dưới niêm mạc của thực quản. Cơn đau này cũng được dẫn truyền theo đường giao cảm về tủy sống T1-T4, do đó được cảm nhận ở vùng sau xương ức.
+Câu 100. Yếu tố quan trọng nhất giúp phân biệt bước đầu giữa cơn đau ngực do tim và do thực quản trên lâm sàng là gì?
+A. Cường độ của cơn đau.
+B. Vị trí của cơn đau.
+C. Mối liên quan của cơn đau với gắng sức (đau do tim) so với bữa ăn hoặc tư thế (đau do thực quản).
+D. Tuổi của bệnh nhân.
+Đáp án: C
+Giải thích: Mặc dù tính chất cơn đau có thể rất giống nhau, việc hỏi bệnh kỹ lưỡng về hoàn cảnh khởi phát là cực kỳ quan trọng. Cơn đau thắt ngực do tim thường xuất hiện hoặc nặng lên khi gắng sức và giảm khi nghỉ ngơi. Ngược lại, cơn đau do thực quản (trào ngược, co thắt) thường liên quan đến bữa ăn (xảy ra sau khi ăn, khi nằm xuống), và có thể thuyên giảm khi dùng thuốc kháng acid. Tuy nhiên, do sự chồng lấp đáng kể, mọi cơn đau ngực đều phải được coi là do tim cho đến khi có bằng chứng ngược lại.
+        `;
+
+        function parseQuizData(text) {
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+            const questions = [];
+            let currentQ = null;
+            let questionCounter = 1;
+            let skipMode = false;
+
+            lines.forEach(line => {
+                if (line.match(/^(CÂU HỎI TRẮC NGHIỆM|TEAMDRCAT|Tài liệu|Phần|Mục|Bảng)/i)) return;
+
+                const isOptionA = line.match(/^A[\.\)]\s*(.*)/i);
+                const isOptionB = line.match(/^B[\.\)]\s*(.*)/i);
+                const isOptionC = line.match(/^C[\.\)]\s*(.*)/i);
+                const isOptionD = line.match(/^D[\.\)]\s*(.*)/i);
+                const isAnswer = line.match(/^Đáp án(?: đúng)?:\s*([A-D])/i);
+                const isQuestion = line.match(/^(?:Câu\s*)?(\d+)[\.\:]\s*(.*)/i);
+
+                if (isAnswer) {
+                    if (currentQ) {
+                        currentQ.answer = isAnswer[1].toUpperCase();
+                        questions.push(currentQ);
+                        currentQ = null;
+                        skipMode = true; 
+                    }
+                } else if (isOptionA) {
+                    if (currentQ) currentQ.options['A'] = isOptionA[1].trim();
+                } else if (isOptionB) {
+                    if (currentQ) currentQ.options['B'] = isOptionB[1].trim();
+                } else if (isOptionC) {
+                    if (currentQ) currentQ.options['C'] = isOptionC[1].trim();
+                } else if (isOptionD) {
+                    if (currentQ) currentQ.options['D'] = isOptionD[1].trim();
+                } else if (isQuestion) {
+                    skipMode = false;
+                    currentQ = { id: isQuestion[1], question: isQuestion[2], options: {}, answer: '' };
+                    questionCounter = parseInt(isQuestion[1]) + 1;
+                } else {
+                    if (skipMode) return;
+                    if (!currentQ && !skipMode) {
+                        currentQ = { id: questionCounter, question: line, options: {}, answer: '' };
+                        questionCounter++;
+                    } else if (currentQ) {
+                        currentQ.question += ' ' + line;
+                    }
+                }
+            });
+            return questions;
+        }
+
+        function App() {
+            const [appState, setAppState] = useState('intro');
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [flagged, setFlagged] = useState(new Set());
+            const [timeRemaining, setTimeRemaining] = useState(90 * 60); 
+            const [showMatrix, setShowMatrix] = useState(false);
+            const [isPaused, setIsPaused] = useState(false);
+            
+            const scrollContainerRef = useRef(null);
+
+            useEffect(() => {
+                setQuestions(parseQuizData(rawQuizData));
+            }, []);
+
+            useEffect(() => {
+                if (appState === 'result' && scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+            }, [appState]);
+
+            useEffect(() => {
+                let timer;
+                if (appState === 'quiz' && !isPaused && timeRemaining > 0) {
+                    timer = setInterval(() => setTimeRemaining(p => p - 1), 1000);
+                } else if (timeRemaining <= 0 && appState === 'quiz') {
+                    setAppState('result');
+                }
+                return () => clearInterval(timer);
+            }, [appState, timeRemaining, isPaused]);
+
+            const formatTime = (seconds) => {
+                const h = Math.floor(seconds / 3600);
+                const m = Math.floor((seconds % 3600) / 60);
+                const s = seconds % 60;
+                if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            };
+
+            const startQuiz = () => {
+                setAppState('quiz');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(90 * 60); 
+                setCurrentIndex(0);
+                setIsPaused(false);
+            };
+
+            const restartQuiz = () => {
+                setAppState('intro');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(90 * 60);
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                
+                if (scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0 });
+                }
+            };
+
+            const togglePause = () => {
+                if (appState === 'quiz') setIsPaused(!isPaused);
+            };
+
+            const handleSelectAnswer = (key) => {
+                if (answers[currentIndex] || appState !== 'quiz' || isPaused) return;
+                setAnswers(prev => ({ ...prev, [currentIndex]: key }));
+            };
+
+            const toggleFlag = () => {
+                const newFlagged = new Set(flagged);
+                if (newFlagged.has(currentIndex)) newFlagged.delete(currentIndex);
+                else newFlagged.add(currentIndex);
+                setFlagged(newFlagged);
+            };
+
+            const calculateScore = () => {
+                return questions.reduce((acc, q, i) => (answers[i] === q.answer ? acc + 1 : acc), 0);
+            };
+
+            const getEncouragement = () => {
+                if(questions.length === 0) return null;
+                const score = calculateScore();
+                const percent = score / questions.length;
+                
+                if (percent >= 0.9) {
+                    return { 
+                        title: "Nhu Động Hoàn Hảo!", 
+                        text: "Xuất sắc! Kiến thức về thực quản của bạn rất vững chắc, không một 'chỗ hẹp' nào làm khó được bạn!", 
+                        icon: "fa-stomach", 
+                        color: "text-yellow-600 bg-yellow-50 border-yellow-200" 
+                    };
+                } else if (percent >= 0.7) {
+                    return { 
+                        title: "Tiêu Hóa Trơn Tru!", 
+                        text: "Bạn đã làm rất tốt! Chỉ cần ôn lại một chút về liên quan thần kinh hay hệ thống vòng nối tĩnh mạch là sẽ đạt điểm tuyệt đối.", 
+                        icon: "fa-stethoscope", 
+                        color: "text-orange-500 bg-orange-50 border-orange-200" 
+                    };
+                } else if (percent >= 0.5) {
+                    return { 
+                        title: "Coi Chừng Trào Ngược!", 
+                        text: "Giải phẫu thực quản có khá nhiều liên quan cấu trúc phức tạp. Hãy xem lại vùng cổ và trung thất sau một chút nhé!", 
+                        icon: "fa-book-medical", 
+                        color: "text-amber-500 bg-amber-50 border-amber-200" 
+                    };
+                } else {
+                    return { 
+                        title: "Đang Bị Tắc Nghẽn!", 
+                        text: "Đừng nản chí! Hãy đọc thật kỹ phần giải thích phía dưới để thông suốt kiến thức và làm lại một lần nữa. Bạn sẽ tiến bộ ngay thôi!", 
+                        icon: "fa-notes-medical", 
+                        color: "text-red-500 bg-red-50 border-red-200" 
+                    };
+                }
+            };
+
+            if (appState === 'intro') {
+                return (
+                    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
+                        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                            <div className="bg-orange-600 p-10 flex flex-col items-center text-white text-center">
+                                <div className="bg-white/20 p-5 rounded-full mb-5 shadow-inner">
+                                    <i className="fa-solid fa-stomach text-5xl text-white"></i>
+                                </div>
+                                <h1 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-2">Giải Phẫu Thực Quản</h1>
+                                <p className="text-orange-100 text-lg font-medium opacity-90 tracking-wide">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                            </div>
+                            <div className="p-10">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-indigo-100 p-3 rounded-xl text-indigo-600">
+                                            <i className="fa-solid fa-list-check text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs text-slate-400 font-bold uppercase">Tổng câu hỏi</p>
+                                            <p className="text-2xl font-black text-slate-800">{questions.length}</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-amber-100 p-3 rounded-xl text-amber-600">
+                                            <i className="fa-regular fa-clock text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs text-slate-400 font-bold uppercase">Thời gian</p>
+                                            <p className="text-2xl font-black text-slate-800">90 Phút</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="bg-orange-50 rounded-2xl p-6 mb-10 border border-orange-100 flex items-start gap-4 text-orange-800">
+                                    <i className="fa-solid fa-circle-exclamation shrink-0 mt-1 text-xl"></i>
+                                    <div className="text-sm leading-relaxed">
+                                        <p className="font-bold mb-1">Hướng dẫn làm bài:</p>
+                                        <ul className="list-disc pl-5 space-y-1">
+                                            <li>Kết quả đúng/sai sẽ hiển thị <strong className="text-orange-700">ngay lập tức</strong> khi chọn.</li>
+                                            <li>Khi đã chọn, bạn <strong className="text-orange-700">không thể thay đổi</strong> đáp án của câu đó.</li>
+                                            <li>Sử dụng nút <strong className="text-orange-700">Đánh dấu cờ</strong> để lưu lại những câu khó.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <button 
+                                    onClick={startQuiz}
+                                    className="w-full bg-orange-600 hover:bg-orange-700 text-white text-xl font-bold py-5 rounded-2xl transition-all shadow-lg hover:shadow-orange-600/40 flex items-center justify-center gap-3 uppercase tracking-wide"
+                                >
+                                    <i className="fa-solid fa-play text-xl"></i> Bắt đầu làm bài
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const currentQ = questions[currentIndex];
+            const hasAnsweredCurrent = !!answers[currentIndex];
+            const msg = getEncouragement();
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+                    {showMatrix && <div className="fixed inset-0 bg-slate-900/60 z-20 md:hidden backdrop-blur-sm" onClick={() => setShowMatrix(false)}></div>}
+                    
+                    <aside className={`
+                        fixed md:sticky top-0 right-0 h-screen w-[360px] md:w-[450px] bg-white border-l border-slate-200 z-30 flex flex-col transition-transform duration-300
+                        ${showMatrix ? 'translate-x-0' : 'translate-x-full md:translate-x-0'} md:order-2 shadow-2xl md:shadow-none
+                    `}>
+                        <div className="p-6 border-b flex justify-between items-center bg-white sticky top-0">
+                            <h2 className="font-black text-slate-800 flex items-center gap-2 uppercase tracking-tighter text-lg">
+                                <i className="fa-solid fa-book-open text-xl text-orange-600"></i> Danh sách câu hỏi
+                            </h2>
+                            <button className="md:hidden text-slate-400 p-2 bg-slate-100 rounded-full hover:bg-slate-200 transition-colors" onClick={() => setShowMatrix(false)}>
+                                <i className="fa-solid fa-xmark text-xl w-6 h-6 flex items-center justify-center"></i>
+                            </button>
+                        </div>
+                        <div className="flex-1 overflow-y-auto p-6 custom-scrollbar grid grid-cols-6 gap-3 content-start">
+                            {questions.map((q, i) => {
+                                let style = "bg-slate-50 text-slate-400 border-slate-200";
+                                const isAns = !!answers[i];
+                                if (isAns) {
+                                    style = answers[i] === questions[i].answer ? "bg-emerald-100 text-emerald-700 border-emerald-300" : "bg-red-100 text-red-700 border-red-300";
+                                }
+                                if (currentIndex === i) style += " ring-2 ring-orange-500 ring-offset-2";
+                                if (flagged.has(i)) style += " !border-orange-400 !bg-orange-50";
+
+                                return (
+                                    <button 
+                                        key={i}
+                                        onClick={() => { setCurrentIndex(i); if(window.innerWidth < 768) setShowMatrix(false); }}
+                                        className={`h-12 w-full rounded-xl text-sm font-extrabold border-2 transition-all relative flex items-center justify-center hover:brightness-95 ${style}`}
+                                    >
+                                        {i + 1}
+                                        {flagged.has(i) && <div className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-orange-500 rounded-full border-2 border-white shadow-sm"></div>}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <div className="p-6 border-t bg-slate-50">
+                            {appState === 'quiz' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors">
+                                    <i className="fa-solid fa-paper-plane text-lg"></i> Nộp bài
+                                </button>
+                            ) : appState === 'review' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors">
+                                    <i className="fa-solid fa-arrow-left text-lg"></i> Về bảng điểm
+                                </button>
+                            ) : (
+                                <button onClick={restartQuiz} className="w-full bg-orange-600 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-orange-700 transition-colors">
+                                    <i className="fa-solid fa-rotate-right text-lg"></i> Làm lại từ đầu
+                                </button>
+                            )}
+                        </div>
+                    </aside>
+
+                    <main className="flex-1 flex flex-col h-screen md:order-1 overflow-hidden">
+                        <header className="bg-white border-b px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 bg-orange-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-orange-200">
+                                    <i className="fa-solid fa-stomach text-2xl"></i>
+                                </div>
+                                <div className="hidden sm:block">
+                                    <h1 className="text-sm font-black text-slate-800 uppercase tracking-tight line-clamp-1">Giải Phẫu Thực Quản</h1>
+                                    <p className="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Tài liệu được biên soạn bởi TeamDrCat</p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-4">
+                                {appState === 'quiz' && (
+                                    <React.Fragment>
+                                        <div className={`px-5 py-2.5 rounded-2xl font-mono text-xl font-black border-2 flex items-center gap-2 ${timeRemaining < 300 ? 'bg-red-50 border-red-200 text-red-600 animate-pulse' : 'bg-slate-50 border-slate-200 text-slate-700'}`}>
+                                            <i className="fa-regular fa-clock text-xl"></i>
+                                            {formatTime(timeRemaining)}
+                                        </div>
+                                        <button onClick={togglePause} className="p-3 bg-slate-100 rounded-2xl hover:bg-slate-200 transition-colors text-orange-600">
+                                            {isPaused ? <i className="fa-solid fa-play text-xl"></i> : <i className="fa-solid fa-pause text-xl"></i>}
+                                        </button>
+                                    </React.Fragment>
+                                )}
+                                {appState === 'review' && (
+                                    <div className="px-5 py-2.5 rounded-2xl font-bold bg-orange-100 text-orange-700 flex items-center gap-2">
+                                        <i className="fa-solid fa-eye text-lg"></i> <span className="hidden sm:inline">Chế độ xem lại</span>
+                                    </div>
+                                )}
+                                <button className="md:hidden bg-orange-50 text-orange-600 px-4 py-3 font-bold rounded-2xl flex items-center gap-2" onClick={() => setShowMatrix(true)}>
+                                    <i className="fa-solid fa-bars text-lg"></i> <span className="text-sm">Câu hỏi</span>
+                                </button>
+                            </div>
+                        </header>
+
+                        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
+                            <div className="max-w-4xl mx-auto w-full pb-8">
+                                {isPaused ? (
+                                    <div className="bg-white rounded-3xl p-16 text-center shadow-xl border border-slate-100 animate-in fade-in zoom-in duration-300 mt-10">
+                                        <div className="w-24 h-24 bg-orange-50 text-orange-600 rounded-full flex items-center justify-center mx-auto mb-8">
+                                            <i className="fa-solid fa-pause text-5xl"></i>
+                                        </div>
+                                        <h2 className="text-3xl font-black text-slate-800 mb-4">Bài thi đang tạm dừng</h2>
+                                        <p className="text-slate-500 mb-10 text-lg">Hệ thống đã dừng thời gian để bạn nghỉ ngơi.</p>
+                                        <button onClick={togglePause} className="bg-orange-600 text-white px-12 py-4 rounded-2xl font-bold text-xl shadow-lg shadow-orange-200 hover:bg-orange-700 transition-all">Tiếp tục ngay</button>
+                                    </div>
+                                ) : appState === 'result' ? (
+                                    <div className="space-y-8 animate-in slide-in-from-bottom-8 duration-500 mt-4">
+                                        <div className="bg-white p-10 md:p-12 rounded-[2rem] text-center shadow-xl border border-slate-100 relative overflow-hidden">
+                                            <div className="absolute top-0 left-0 w-full h-2 bg-emerald-500"></div>
+                                            <div className="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center text-5xl mx-auto mb-6 shadow-lg border-4 border-emerald-50">
+                                                <i className="fa-solid fa-shield-halved text-4xl"></i>
+                                            </div>
+                                            <h2 className="text-3xl font-black text-slate-800 mb-6">Hoàn thành bài test!</h2>
+                                            
+                                            {msg && (
+                                                <div className={`p-6 rounded-2xl border mb-8 flex flex-col items-center gap-2 ${msg.color}`}>
+                                                    <i className={`fa-solid ${msg.icon} text-4xl mb-1 opacity-80`}></i>
+                                                    <h3 className="text-xl font-black uppercase tracking-wide">{msg.title}</h3>
+                                                    <p className="text-base font-medium opacity-90 max-w-lg">{msg.text}</p>
+                                                </div>
+                                            )}
+
+                                            <div className="flex flex-col items-center gap-1 mb-8">
+                                                <div className="flex items-baseline gap-2">
+                                                    <span className="text-7xl font-black text-slate-900 tracking-tighter">{calculateScore()}</span>
+                                                    <span className="text-2xl font-bold text-slate-300">/ {questions.length}</span>
+                                                </div>
+                                                <p className="text-slate-400 font-bold uppercase tracking-widest text-xs">Điểm số của bạn</p>
+                                            </div>
+                                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                                <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
+                                                    <p className="text-[10px] font-black text-emerald-600 uppercase mb-1">Đúng</p>
+                                                    <p className="text-xl font-black text-emerald-700">{calculateScore()}</p>
+                                                </div>
+                                                <div className="bg-red-50 p-3 rounded-xl border border-red-100">
+                                                    <p className="text-[10px] font-black text-red-600 uppercase mb-1">Sai</p>
+                                                    <p className="text-xl font-black text-red-700">{Object.keys(answers).length - calculateScore()}</p>
+                                                </div>
+                                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                                    <p className="text-[10px] font-black text-slate-400 uppercase mb-1">Bỏ qua</p>
+                                                    <p className="text-xl font-black text-slate-500">{questions.length - Object.keys(answers).length}</p>
+                                                </div>
+                                                <div className="bg-orange-50 p-3 rounded-xl border border-orange-100">
+                                                    <p className="text-[10px] font-black text-orange-600 uppercase mb-1">Cờ</p>
+                                                    <p className="text-xl font-black text-orange-700">{flagged.size}</p>
+                                                </div>
+                                            </div>
+
+                                            <div className="mt-8 p-5 bg-orange-50 rounded-xl border border-orange-100 flex flex-col md:flex-row items-center justify-center gap-4">
+                                                <i className="fa-solid fa-circle-info text-3xl text-orange-500 shrink-0"></i>
+                                                <p className="text-orange-900 font-medium text-sm md:text-base text-left">
+                                                    Bạn có thể tra cứu giải thích đáp án chi tiết ở bản <strong className="text-orange-700 uppercase tracking-wide">PDF</strong> do <strong className="text-slate-900 uppercase tracking-wide">TEAMDRCAT</strong> biên soạn.
+                                                </p>
+                                            </div>
+
+                                            <button 
+                                                onClick={restartQuiz}
+                                                className="w-full mt-6 bg-slate-900 hover:bg-slate-800 text-white text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-slate-500/30 uppercase tracking-wide"
+                                            >
+                                                <i className="fa-solid fa-rotate-right text-xl"></i> Làm lại bài test
+                                            </button>
+                                            
+                                            <button 
+                                                onClick={() => { setAppState('review'); setCurrentIndex(0); }}
+                                                className="w-full mt-3 bg-orange-100 hover:bg-orange-200 text-orange-700 text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all uppercase tracking-wide"
+                                            >
+                                                <i className="fa-solid fa-eye text-xl"></i> Xem lại bài làm
+                                            </button>
+
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="space-y-4">
+                                        <div className="bg-white rounded-[1.5rem] shadow-sm border border-slate-200 p-6 md:p-8 relative overflow-hidden">
+                                            <div className="flex justify-between items-center mb-6">
+                                                <div className="flex items-center gap-2">
+                                                    <span className="bg-orange-600 text-white px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest shadow-sm">Câu {currentQ?.id}</span>
+                                                    <span className="text-slate-400 font-bold text-xs tracking-widest uppercase">/ {questions.length}</span>
+                                                </div>
+                                                <div className="flex items-center gap-2">
+                                                    <button onClick={toggleFlag} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${flagged.has(currentIndex) ? 'bg-orange-50 border-orange-400 text-orange-600' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-600 hover:border-slate-300'}`}>
+                                                        <i className={"fa-solid fa-flag text-sm " + (flagged.has(currentIndex) ? 'text-orange-600' : '')}></i>
+                                                        <span className="hidden sm:inline">{flagged.has(currentIndex) ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{currentQ?.question}</h3>
+
+                                            <div className="grid gap-3">
+                                                {['A', 'B', 'C', 'D'].map(key => {
+                                                    const label = currentQ?.options[key];
+                                                    if (!label) return null;
+
+                                                    const isSelected = answers[currentIndex] === key;
+                                                    const isCorrect = currentQ.answer === key;
+                                                    const showAnswerState = hasAnsweredCurrent || appState === 'review';
+
+                                                    let stateStyle = "border-slate-200 bg-white hover:border-orange-300 hover:bg-orange-50/50";
+                                                    if (showAnswerState) {
+                                                        if (isCorrect) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm";
+                                                        else if (isSelected) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                        else stateStyle = "opacity-50 border-slate-100 bg-slate-50 grayscale";
+                                                    }
+
+                                                    return (
+                                                        <button 
+                                                            key={key}
+                                                            onClick={() => handleSelectAnswer(key)}
+                                                            disabled={showAnswerState}
+                                                            className={`group w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 option-transition relative ${stateStyle}`}
+                                                        >
+                                                            <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 transition-all ${
+                                                                showAnswerState ? (isCorrect ? 'bg-emerald-500 text-white border-emerald-500' : isSelected ? 'bg-red-500 text-white border-red-500' : 'bg-slate-200 text-slate-400 border-slate-200') :
+                                                                'bg-white text-slate-500 border-2 border-slate-200 group-hover:bg-orange-600 group-hover:text-white group-hover:border-orange-600'
+                                                            }`}>
+                                                                {key}
+                                                            </span>
+                                                            <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                            
+                                                            {showAnswerState && isCorrect && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                            {showAnswerState && isSelected && !isCorrect && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-center justify-between gap-4 pt-4 pb-20 md:pb-4">
+                                            <button 
+                                                onClick={() => setCurrentIndex(p => Math.max(0, p - 1))}
+                                                disabled={currentIndex === 0}
+                                                className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-500 hover:text-slate-800 hover:border-slate-300 hover:bg-slate-50 disabled:opacity-0 transition-all flex items-center justify-center gap-2 uppercase tracking-wide text-xs"
+                                            >
+                                                <i className="fa-solid fa-chevron-left text-sm"></i> <span className="hidden sm:inline">Câu trước</span>
+                                            </button>
+                                            <button 
+                                                onClick={() => setCurrentIndex(p => Math.min(questions.length - 1, p + 1))}
+                                                disabled={currentIndex === questions.length - 1}
+                                                className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm flex items-center justify-center gap-2 uppercase tracking-wide text-xs"
+                                            >
+                                                <span className="hidden sm:inline">Câu tiếp</span> <i className="fa-solid fa-chevron-right text-sm"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
